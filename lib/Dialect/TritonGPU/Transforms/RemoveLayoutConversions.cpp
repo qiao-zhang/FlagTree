@@ -2701,6 +2701,31 @@ bool LayoutPropagation::solveSmallComponents() {
       return false;
     }
 #ifdef __PPU__
+    // A pure data-movement kernel has no compute to amortize a worse access.
+    // Do not retag a load to a layout with a narrower per-thread memory vector
+    // even when that removes a convert: grid_sampler's gx load goes from
+    // sizePerThread=4 to 1 this way, and the kernel loses ~55%.
+    if (memoryMovementOnly) {
+      for (auto &it : proposal) {
+        if (!isa_and_nonnull<LoadOp>(it.first.getDefiningOp()))
+          continue;
+        auto currentType = dyn_cast<RankedTensorType>(it.first.getType());
+        if (!currentType || !currentType.getEncoding() || !it.second)
+          continue;
+        auto targetType = currentType.cloneWithEncoding(it.second);
+        if (getContigAlongMemoryOrder(targetType) >=
+            getContigAlongMemoryOrder(currentType))
+          continue;
+        if (rlcDbgLevel() >= 1)
+          llvm::errs() << "[rlc] reject narrowing load retag: " << it.first
+                       << " (" << getContigAlongMemoryOrder(currentType)
+                       << " -> " << getContigAlongMemoryOrder(targetType)
+                       << ")\n";
+        return false;
+      }
+    }
+#endif // __PPU__
+#ifdef __PPU__
     // Reject a proposal that moves the consumers of a coalesced load away from
     // it.
     //

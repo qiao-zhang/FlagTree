@@ -21,7 +21,7 @@ PKG_DIR="${PKG_DIR:-/tmp/rlc_replication_cost_pkg}"
 OUT_DIR="${OUT_DIR:-/tmp/rlc_replication_cost_ab}"
 ROUNDS="${ROUNDS:-6}"
 DTYPES="${DTYPES:-}"          # empty = upstream dtype sweep
-OPS="${OPS:-main:combinations main:pad_circular main:mv}"
+OPS="${OPS:-main:combinations main:pad_circular main:mv main:grid_sampler_2d}"
 JOBS="${JOBS:-32}"
 RECORD="${RECORD:-$ZLBENCH_DIR/runs/ppu/all_1104/base}"
 
