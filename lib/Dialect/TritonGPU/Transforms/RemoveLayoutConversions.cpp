@@ -3630,6 +3630,32 @@ void LayoutPropagation::resolveConflictsByComponent(
 }
 #endif // __FLAGTREE_RLC_ENHANCE__
 
+// True when the scf.for around `value` carries a tensor with a size-1
+// dimension.  Such a loop is the case where the normal "fewest warps on the
+// reduce axis" rule can replicate the small operand (mv's 1x512 X).
+static bool loopCarriesSizeOneValue(Value value) {
+  scf::ForOp forOp = value.getDefiningOp<scf::ForOp>();
+  if (!forOp) {
+    Operation *scope = value.getParentRegion()
+                           ? value.getParentRegion()->getParentOp()
+                           : nullptr;
+    while (scope && !isa<scf::ForOp>(scope))
+      scope = scope->getParentOp();
+    forOp = dyn_cast_or_null<scf::ForOp>(scope);
+  }
+  if (!forOp)
+    return false;
+  for (Value arg : forOp.getRegionIterArgs()) {
+    auto type = dyn_cast<RankedTensorType>(arg.getType());
+    if (!type)
+      continue;
+    for (int64_t d : type.getShape())
+      if (d == 1)
+        return true;
+  }
+  return false;
+}
+
 void LayoutPropagation::resolveConflicts() {
   if (rlcDbgLevel() >= 1) {
     size_t multi = 0;
@@ -3687,16 +3713,25 @@ void LayoutPropagation::resolveConflicts() {
       }
       for (unsigned axis : reduceAxes) {
         unsigned fewestWarps = ~0u;
+        unsigned mostWarps = 0;
         for (Attribute enc : info.encodings) {
           auto blocked = dyn_cast<BlockedEncodingAttr>(enc);
           if (!blocked)
             continue;
           ArrayRef<unsigned> warps = blocked.getWarpsPerCTA();
-          if (axis < warps.size())
+          if (axis < warps.size()) {
             fewestWarps = std::min(fewestWarps, warps[axis]);
+            mostWarps = std::max(mostWarps, warps[axis]);
+          }
         }
         if (fewestWarps == ~0u)
           continue;
+        // The normal rule minimizes warps along the reduce axis.  But when the
+        // same loop carries a size-1 operand (mv's 1x512 X), spreading the
+        // reduction over more warps is what avoids replicating that operand;
+        // the fast layout is the one with the most reduce-axis warps.
+        bool avoidReplication = loopCarriesSizeOneValue(it.first);
+        unsigned wanted = avoidReplication ? mostWarps : fewestWarps;
         SmallVector<Attribute, 8> keep;
         for (Attribute enc : info.encodings) {
           auto blocked = dyn_cast<BlockedEncodingAttr>(enc);
@@ -3705,10 +3740,12 @@ void LayoutPropagation::resolveConflicts() {
             continue;
           }
           ArrayRef<unsigned> warps = blocked.getWarpsPerCTA();
-          if (axis >= warps.size() || warps[axis] <= fewestWarps)
+          if (axis >= warps.size() ||
+              (avoidReplication ? warps[axis] >= wanted
+                                : warps[axis] <= wanted))
             keep.push_back(enc);
         }
-        if (keep.size() == info.encodings.size())
+        if (keep.empty() || keep.size() == info.encodings.size())
           continue;
         unsigned dropped = unsigned(info.encodings.size() - keep.size());
         info.encodings.clear();
@@ -3717,8 +3754,8 @@ void LayoutPropagation::resolveConflicts() {
         if (rlcDbgLevel() >= 1)
           llvm::errs() << "[rlc] rc drop " << dropped
                        << " reduce-axis candidate(s) with warpsPerCTA[" << axis
-                       << "] > " << fewestWarps << " from " << it.first
-                       << "\n";
+                       << "] " << (avoidReplication ? ">=" : "<=") << wanted
+                       << " from " << it.first << "\n";
       }
     }
   }
