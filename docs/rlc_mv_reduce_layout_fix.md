@@ -83,7 +83,29 @@ Debug trace before the fix (`RLC_DEBUG=1`):
       cur=b[1,4]/t[1,32]/w[1,4] tgt=b[1,8]/t[1,32]/w[2,2]
 ```
 
-## 4. Fix
+## 4. Approaches tried and rolled back
+
+Three earlier attempts fixed the visible 1x512 layout but not the benchmark, or
+were too broad:
+
+1. **Reject the bad proposal in `commitIfProfitable`** when a proposal value's
+   target layout replicated a 1-D/size-1 value. It rejected the loop-body
+   `arith.extf` proposal, but the loop layout is chosen earlier by
+   `resolveConflicts`; the final loop body still used `[2,2]`.
+2. **Reject the retag in `getRematerializableSlice` / `isDuplicableLoadInEncoding`**
+   for load/local_load targets. This is the right place for a normal remat root,
+   but the `mv` loop body is not a duplicable-load root; the loop layout had
+   already been selected. Performance stayed at -12.4%.
+3. **Drop all `[2,2]` candidates for a 1x512 value up front.** This removed the
+   wrong candidate but also removed legitimate layouts for other values; it did
+   not change the loop layout choice and risked other kernels.
+
+The common mistake was looking at the *value* being retagged. `mv`'s problem is
+the `tt.reduce` **candidate ranking**: the reduce-axis rule selected `[2,2]`,
+and the loop body followed that layout. The fix therefore belongs in that rule,
+not in a per-value guard.
+
+## 5. Fix
 
 One local helper in `RemoveLayoutConversions.cpp`:
 
@@ -115,7 +137,7 @@ Debug trace after the fix:
       from %58 = arith.mulf ... tensor<2x512xf32, #blocked [1,4]/w[1,4]>
 ```
 
-## 5. IR before / after
+## 6. IR before / after
 
 `r1_*/main/mv/ttgir/256x256/gemv_kernel_ppu/BK512_w4s3.ttgir`
 
@@ -145,7 +167,7 @@ For the slow row, FlagTree A (RLC off) and B (RLC on) now have the same
 layout set and the same loop-body local-load encodings. The remaining TTGIR
 difference is only operand constant ordering / loc numbering.
 
-## 6. Performance
+## 7. Performance
 
 `mv` fp16 `[256,256] x [256]`:
 
@@ -188,7 +210,7 @@ No new regression was observed from this rule; the slow rows are the same
 pre-existing 1127 patterns. The rule does not affect `combinations` or
 `pad_circular` (they have no reduce/scan loop in this shape).
 
-## 7. Impact and rollback
+## 8. Impact and rollback
 
 - **Scope**: only `resolveConflicts` reduce/scan candidate pruning, and only
   when the loop carries a tensor with a size-1 dimension. No new pass, no
@@ -199,7 +221,7 @@ pre-existing 1127 patterns. The rule does not affect `combinations` or
 - **Rollback**: revert the `mv` commit. The previous behavior is exactly the
   original reduce-axis rule; the zl_bench checkout-lines change is independent.
 
-## 8. Reproduction
+## 9. Reproduction
 
 ```bash
 # zl_bench report header now includes the three checkouts
@@ -225,7 +247,7 @@ python ab_compare.py /tmp/ab_mv_fix
 `scripts/rlc_replication_cost_check.sh` now includes `main:mv` in its default
 OPS, so `OPS` can be left unset for the three-op regression check.
 
-## 9. Files
+## 10. Files
 
 | File | Change |
 |---|---|
