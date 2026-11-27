@@ -1217,6 +1217,33 @@ static int64_t getConvertUnitCost(Value value) {
   return cost == 0 ? 1 : cost;
 }
 
+// Estimated cost of materializing `value` in `encoding` when its defining op
+// is replication-sensitive (integer div/rem or expensive math).  The existing
+// convert-only model cannot see that a layout retag can turn one div per
+// thread into many; charge the per-thread copy count in the same cost units as
+// a convert instead of hard-rejecting the retag.  This lets a retag whose
+// memory-side benefit (fewer converts, better vector access) outweighs the
+// extra scalar work win, and still rejects one that does not.
+static int64_t getReplicationCost(Value value, Attribute encoding) {
+  Operation *def = value.getDefiningOp();
+  if (!def || !encoding)
+    return 0;
+  bool sensitive =
+      isExpensiveMathOp(def) ||
+      isa<arith::DivSIOp, arith::DivUIOp, arith::RemSIOp,
+          arith::RemUIOp>(def);
+  if (!sensitive)
+    return 0;
+  auto type = dyn_cast<RankedTensorType>(value.getType());
+  if (!type || !type.getEncoding())
+    return 0;
+  int64_t copies =
+      getTotalElemsPerThread(type.cloneWithEncoding(encoding));
+  // 8x is the weight the remat model already assigns to expensive scalar
+  // ops; integer div/rem lower to a similar handful of instructions.
+  return 8 * copies * getByteCount(value, 0, 0);
+}
+
 // Cost-model gate for a Phase 2 proposal: sum the convert cost across every
 // proposal value's uses and defining-op operands under the current encodings
 // versus the proposed ones (each convert weighted by its loop depth), and
@@ -1335,6 +1362,8 @@ bool LayoutPropagation::shouldAcceptProposal(const Proposal &proposal) const {
     afterCost += countUseCvtCost(value, encoding, /*useProposal=*/true);
     afterCost += countDefOperandCvtCost(value, encoding,
                                         /*useProposal=*/true);
+    beforeCost += getReplicationCost(value, currentEncoding);
+    afterCost += getReplicationCost(value, encoding);
   }
 
   if (rlcDbgLevel() >= 1)
@@ -2519,7 +2548,8 @@ static bool sliceRetagMultipliesPerThreadCopies(Value value, Attribute target,
       !isa<SliceEncodingAttr>(type.getEncoding()))
     return false;
   int64_t before = getTotalElemsPerThread(type);
-  int64_t after = getTotalElemsPerThread(type.cloneWithEncoding(target));
+  auto targetType = type.cloneWithEncoding(target);
+  int64_t after = getTotalElemsPerThread(targetType);
   if (after <= before)
     return false;
   if (rlcDbgLevel() >= 1)
@@ -2548,6 +2578,52 @@ static bool sliceMultipliesPerThreadCopies(
     if (sliceRetagMultipliesPerThreadCopies(value, layout.lookup(value),
                                             "remat reject"))
       return true;
+  return false;
+}
+
+// True if the chain rooted at `value` eventually feeds a convert_layout that
+// widens the per-thread memory vector (sizePerThread along the fastest memory
+// dimension).  This is the benefit the arithmetic-amplification guard must not
+// throw away: a 1-D index slice may be replicated now so that a later 2-D
+// convert can vectorize the actual load/store.
+//
+// pad_circular: the chain reaches [1,1]/[1,32] but the vector width stays 1,
+// so this returns false and the guard rejects the replication.
+// combinations: the chain reaches [1,4]/[16,2] from [1,1]/[4,8], width 1 -> 4,
+// so this returns true and the retag is left to the cost model.
+static bool downstreamWidensMemoryVector(Value value, unsigned depth = 12) {
+  if (depth == 0 || !isa<RankedTensorType>(value.getType()))
+    return false;
+  for (Operation *user : value.getUsers()) {
+    if (auto cvt = dyn_cast<ConvertLayoutOp>(user)) {
+      auto srcType = dyn_cast<RankedTensorType>(cvt.getSrc().getType());
+      auto dstType = dyn_cast<RankedTensorType>(cvt.getType());
+      if (srcType && dstType &&
+          getContigAlongMemoryOrder(dstType) >
+              getContigAlongMemoryOrder(srcType))
+        return true;
+      // Follow through non-widening converts: the profitable convert may be
+      // one hop further down (slice -> 2-D address/load -> store layout).
+      if (downstreamWidensMemoryVector(cvt.getResult(), depth - 1))
+        return true;
+      continue;
+    }
+    if (user->getNumResults() != 1)
+      continue;
+    auto resultType = dyn_cast<RankedTensorType>(user->getResult(0).getType());
+    if (!resultType)
+      continue;
+    // Follow layout-preserving arithmetic/address/load chains.  A load result
+    // inherits the pointer's encoding, so it is on the same path for our
+    // purpose (the gathered value is converted after the load).
+    bool transparent =
+        user->hasTrait<OpTrait::Elementwise>() ||
+        isa<BroadcastOp, ExpandDimsOp, SplatOp, AddPtrOp, LoadOp>(user);
+    if (!transparent)
+      continue;
+    if (downstreamWidensMemoryVector(user->getResult(0), depth - 1))
+      return true;
+  }
   return false;
 }
 #endif // __PPU__
@@ -3071,11 +3147,8 @@ bool LayoutPropagation::solveSmallComponents() {
     if (!collectProducerSideConvert(proposal, cvtOp))
       return;
 #ifdef __PPU__
-    // Refuse a producer-side retag that multiplies the per-thread copies of a
-    // division on the chain. Scoped to this one walk on purpose: the
-    // reduce-tail / loop-tail / store-tail walks keep their old latitude, which
-    // is what the seven kernels that broke on the broader version needed.
-    if (proposalMultipliesPerThreadCopies(proposal))
+    if (proposalMultipliesPerThreadCopies(proposal) &&
+        !downstreamWidensMemoryVector(cvtOp.getResult()))
       return;
 #endif // __PPU__
       producerSideProposals.push_back(std::move(proposal));
@@ -4741,12 +4814,8 @@ LogicalResult LayoutRematerialization::getRematerializableSlice(
   // otherwise the slice already fails at the dot's input loads.
   if (allowDuplicableLoads) {
 #ifdef __PPU__
-    // Same guard as the Phase 2 producer-side walk (see
-    // isReplicationSensitiveOp). Backward rematerialization scans every
-    // surviving convert_layout *after* the rewrite, so a chain refused in
-    // Phase 2 is walked straight back into here and retagged anyway; guarding
-    // only one of the two leaves the regression on the default pipeline.
-    if (sliceMultipliesPerThreadCopies(slice, layout)) {
+    if (sliceMultipliesPerThreadCopies(slice, layout) &&
+        !downstreamWidensMemoryVector(root.get())) {
       if (rlcDbgLevel() >= 1)
         llvm::errs() << "[rlc] remat slice rejected (per-thread)\n";
       return failure();
@@ -5019,6 +5088,32 @@ void LayoutRematerialization::backwardRematerialization(
     DBGS() << "  convert layout cost: " << convertLayoutCost << "\n";
     DBGS() << "  rematerialisation cost: " << rematerialisationCost << "\n";
   });
+
+#ifdef __PPU__
+  // Charge the retag's per-thread replication of integer div/rem and
+  // expensive math in the same model.  The convert-only model treats these as
+  // free when the slice is single-use, which is how a retag that multiplies
+  // them per thread was accepted on pad_circular.
+  for (Value v : slice) {
+    Operation *def = v.getDefiningOp();
+    if (!def)
+      continue;
+    bool sensitive =
+        isExpensiveMathOp(def) ||
+        isa<arith::DivSIOp, arith::DivUIOp, arith::RemSIOp,
+            arith::RemUIOp>(def);
+    if (!sensitive)
+      continue;
+    auto type = dyn_cast<RankedTensorType>(v.getType());
+    Attribute target = layout.lookup(v);
+    if (!type || !type.getEncoding() || !target)
+      continue;
+    int64_t before = getTotalElemsPerThread(type);
+    int64_t after = getTotalElemsPerThread(type.cloneWithEncoding(target));
+    if (after > before)
+      rematerialisationCost += 8 * (after - before) * getByteCount(v);
+  }
+#endif // __PPU__
 
   if (rematerialisationCost > convertLayoutCost) {
     LDBG("  skipped rematerialization due to higher cost");
