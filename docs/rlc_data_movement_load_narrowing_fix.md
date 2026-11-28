@@ -119,12 +119,44 @@ main:nonzero_numpy@nonzero_numpy   48 rows
 faster 7, slower 5, same 29, undecided 7, worst -14.2%
 ```
 
+Latest full run (`1127_1811_recheck_166dd128`) sees 27 changed rows:
+
+```
+faster 9, slower 6, same 11, undecided 1, worst -18.3%
+```
+
 This is **partial**: the load-narrowing rule does not cover nonzero's
 store-side narrowing. The remaining slow rows are on `[64,64]` and come from
-the index store layout, not the input load. A follow-up would need a
-`memoryMovementOnly` store anchor or a post-propagation store-layout check.
-`nonzero_numpy` is not required for the grid fix; leaving it as follow-up keeps
-this change small.
+the index store layout, not the input load. Two additional store-side attempts
+were tried and reverted:
+
+- a narrowing-store proposal guard: the store layout is chosen by global
+  propagation, so the proposal never saw it;
+- forcing `storeEncoding = {}` for memory-movement stores at rewrite time: it
+  kept the baseline store layout but left the value-side convert, and nonzero
+  stayed at 6 slower / worst -19.0%.
+
+A proper follow-up needs a post-propagation store anchor or a store access
+quality pass, not another proposal-side condition. `nonzero_numpy` is not
+required for the grid fix; leaving it as follow-up keeps this change small.
+
+### Latest full run
+
+`1127_1811_recheck_166dd128` (FlagTree `166dd128`, all dtypes, 6-10 rounds):
+
+```
+main:grid_sampler_2d   12 rows  12 same
+main:combinations       9 rows   9 same
+main:pad_circular       6 rows   6 same
+main:mv                8 rows   8 same
+main:nonzero_numpy    27 rows   9 faster / 6 slower / 11 same / 1 undecided
+```
+
+Overall: `455 faster / 253 slower / 1638 same / 51 undecided`; this is slightly
+better than the previous `1127_1027` (`458 / 256 / 1621 / 62`) and the
+`grid_sampler` fp32 rows are gone from the slower list. The one `FAIL` is
+`slow_conv2d_backward` on the B side (`dtype_fallback`), unrelated to this
+change.
 
 ### Regression check
 
