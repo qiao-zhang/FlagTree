@@ -52,3 +52,22 @@ verify_pass.py: 8/8 PASS
 
 第一次实现漏了 `producerConeReachesDot` 穿过 `ConvertLayoutOp`，导致 mm 仍
 conv=0；补上后命中。正式 mm 6 轮计时仍需等完整 Tier0 结束、安装候选后执行。
+
+## 全 pipeline 编译验证（候选，临时包）
+
+从 A 侧 TTIR 用候选包重编译（`compile_ttir.py`，RLC=1）：
+
+```text
+mm  16x1024x1024x1024: candidate conv=1, store #blocked1
+     A conv=1, P2 B conv=0   -> 候选在完整 pipeline 保留了 convert
+topk 161024256x256:    candidate conv=11 (P2 B 11)
+conv2d 32x64x128x128..: candidate conv=2  (P2 B 2)
+flash_mla 1024:        candidate conv=9  (P2 B 9)
+```
+
+即：
+
+- 候选对 mm 的期望行为在完整 pipeline 成立；
+- 对 topk/conv2d/flash_mla 的 convert 数没有副作用，它们是独立问题。
+
+正式计时仍需等 guard Tier0 结束后安装候选。
