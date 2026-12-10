@@ -37,7 +37,7 @@ mkdir -p /workspace && cd /workspace
 # 代码仓库
 git clone https://github.com/qiao-zhang/FlagTree.git
 cd FlagTree
-git checkout 9b1cb348f78e1ffceda5f70f06e40930efec24c8
+git checkout 677e07f6a  # 最新：bmm store-convert guard
 cd /workspace
 
 # 备份分支（含证据包、文档、session 导出）
@@ -163,7 +163,7 @@ python3 verification/verify_review.py 2>/dev/null | tail -5
 
 ## 7. 当前状态（避免重复劳动）
 
-- 代码：`FlagTree` commit `9b1cb348f`，文件
+- 代码：`FlagTree` commit `677e07f6a`，文件
   `third_party/ppu/spec_cpp/lib/Dialect/TritonGPU/Transforms/RemoveLayoutConversions.cpp`。
 - 已修复（正确 record，单轮）：
   - `perf_sort`：约 -96.6% → **+4.06% / +11.81% / +11.83%**

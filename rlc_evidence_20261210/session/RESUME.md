@@ -11,7 +11,7 @@
 
 - 仓库：`https://github.com/qiao-zhang/FlagTree.git`
 - 分支：`rlc_enhance_ppu_v2`
-- 提交：`9b1cb348f78e1ffceda5f70f06e40930efec24c8`
+- 提交：`677e07f6a`
 - 文件：`third_party/ppu/spec_cpp/lib/Dialect/TritonGPU/Transforms/RemoveLayoutConversions.cpp`
 - 补丁：证据包内 `implementation/P0_P2.patch`
 
@@ -21,6 +21,12 @@
   构建条件、store/dup-load 解耦、atomic 并行度 guard；
 - P1：reduce 轴线程化（`threadsPerWarp[axis] >= 16`），修复 sort hist；
 - P2：duplicable-load remat 限定到 MMA 函数，修复 any_dims。
+
+### bmm store-convert guard（最新提交）
+
+- commit `677e07f6a`；bmm 从 5/5 slower 改善到 3 faster/1 same/1 slower；
+- sort/QR/any_dims、router_gemm、indexer 正向收益保留；
+- 完整 6 轮 Tier0（guard build）在 `tier0_guard_full` 运行。
 
 ### 真实复跑（正确 record，1 轮，undecided）
 
@@ -66,16 +72,6 @@ pass fixtures 8/8，`repro/test_evidence.py` 5/5，PPU build EXIT:0。
 - RLC 默认关闭；`FLAGTREE_BACKEND=ppu` 才能构建 PPU 包。
 - 当前环境有两个 GitHub PAT 曾出现在对话里，已从 session 导出中脱敏；
   请在新机器上**撤销/轮换**。
-
-## 当前推送状态
-
-```text
-FlagTree 代码:  rlc_enhance_ppu_v2      9b1cb348f
-FlagTree 备份:  rlc_evidence_20261210  04fc5bf3b（含 tar + session/）
-zl_bench:       ppu                    73a86ed
-```
-
-备份 tar sha：`db5c71cc2f206da63c8c91cce7c82d29283a34e86910b72aa227714b7ab4c188`。
 
 ## 另一台机器如何继续
 
