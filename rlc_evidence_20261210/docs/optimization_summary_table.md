@@ -40,8 +40,24 @@ build `65e1fc156`）。**注意：该 run 全部走 `replay_fallback`，A/B 两�
 | RLC增强 | PPU | post_layer_norm_residual | 1.06x-1.47x（13/18 faster，2 slower） |
 | RLC增强 | PPU | dropout / rand / flip | 1.02x-1.45x / 1.11x-1.23x / 1.01x-1.38x |
 
-复核方式（Tier0 结束后）：对每个候选取 RLC 慢行 shape，正确 record
-（同一 config）跑 6 轮 A/B；只把 `faster 且无 slower` 的写回上面的正式表。
+复核方式（Tier0 结束后）：用正确的 record 根目录（`runs/ppu/all_1104/base`）
+对候选跑 6 轮 A/B；只把 `faster 且无 slower` 的写回正式表。
+
+```bash
+cd /workspace/zl_bench
+python3 ab_run.py --record runs/ppu/all_1104/base \
+  --ops-file /tmp/opencode/candidate_ops.txt \
+  --dtypes "bfloat16 float16 float32" --rounds 6 \
+  --a-env FLAGTREE_BACKEND=ppu --a-env FLAGTREE_RLC_ENHANCE=0 \
+  --b-env FLAGTREE_BACKEND=ppu --b-env FLAGTREE_RLC_ENHANCE=1 \
+  --a-name RLC-off --b-name RLC-on --busy-gpu ignore --op-timeout 1800 \
+  --out /tmp/opencode/candidate_verify
+python3 ab_compare.py /tmp/opencode/candidate_verify \
+  --csv /tmp/opencode/candidate_verify/rows.csv
+```
+
+注意：full_1201/ab 的 `record` 写的是 `runs/ppu/all_1104`（少了 `/base`），
+这是它全部 `replay_fallback` 的原因；本次复核必须带 `/base`。
 
 ## 数据来源（全部为 6 轮 median）
 
