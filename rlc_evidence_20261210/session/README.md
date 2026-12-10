@@ -38,3 +38,22 @@
 ## 快照
 
 导出时间：2026-12-10 17:03（本地）。之后新增的对话不在本快照内。
+
+## 原生导入（推荐）
+
+已验证（隔离的 `XDG_DATA_HOME`）：
+
+```bash
+gunzip -c session_native.json.gz > /tmp/session_native.json
+opencode session import /tmp/session_native.json --directory /path/to/workspace
+opencode --session ses_da260ec04ffelWZF5PK2xvvorw
+```
+
+说明：
+
+- `session_native.json.gz` 是 OpenCode 原生 `session export` 格式，含
+  `info` + `messages`；已按 token 正则脱敏（35 处 `github_pat_*`）。
+- 导入会在目标机器创建/覆盖同 ID 的 session；新机器上没有冲突。
+- 如果只想阅读而不是恢复，直接用 `transcript.md` 即可，不需要导入。
+- `--directory` 建议指向新机器上的工作目录（例如
+  `/workspace/zl_bench`），否则文件路径仍指向旧机器。
