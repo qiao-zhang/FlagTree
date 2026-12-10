@@ -1,5 +1,9 @@
 # 剩余回退的限制与停止理由（待最终 Tier0 确认）
 
+> 更新：mm guard 已提交 `bd1fd75bb` 并通过 mm 慢行 6 轮（14 faster/0 slower）
+> 与正向对照；下表 mm 一节的“未安装”已过时，保留作定位记录。最终 6 轮 Tier0
+> 在合并 build 上运行，结论见 `verification/tier0_final.md`。
+
 本文记录 bmm guard（`677e07f6a`）之后仍存在的 confirmed slower，以及为什么
 建议**停止继续修**。最终结论仍以 guard build 的完整 6 轮 Tier0 为准。
 
@@ -16,7 +20,7 @@
 - 候选 `mm_guard_candidate.patch` 在**全 pipeline** 编译中保留 convert
   （candidate conv=1，P2 B=0），pass 8/8；
 - 对 topk/conv2d/flash_mla 的 convert 数无副作用；
-- 待 guard Tier0 结束后安装候选做 6 轮计时。
+- 已提交 `bd1fd75bb`；mm 慢行 6 轮 14 faster/0 slower，正向对照全部保留。
 
 ## conv2d
 
@@ -59,7 +63,7 @@
 4. 剩余规模：conv2d 3 行、topk 3 行、flash_mla 5 行、chunk_gdn2 1 行，
    共 12 行，且多数 <5%。
 
-**建议**：在 guard Tier0 确认无新回退、mm 候选计时通过后，停止继续修，
+**建议**：在合并 build 的完整 Tier0 确认无新增回退后，停止继续修，
 把上述 12 行作为已知限制记录；RLC 保持默认关闭。
 
 ## 若要继续，需要的前置条件
