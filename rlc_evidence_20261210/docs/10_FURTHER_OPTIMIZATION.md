@@ -78,9 +78,29 @@
 - 这两个算子的进一步空间主要是 elementwise 向量化和 broadcast 布局，
   与 RLC 关系不大。
 
-## 10.2 仍需正确 record 复跑的回退候选
+### conv_backward 的 +5：按性质估算（仍需实测）
 
-原始 `full_1201` 的 key-op 行（全部 `replay_fallback`，只能作线索）：
+完整 pipeline 的 new TTGIR 只新增 **5 个 `16x1xi32` 索引 convert**（每个 64 B，
+合计约 320 B）；单 pass 里那 4 个 16x128 大张量 convert 已被后续 pass 消掉。
+也就是说，convert 数的 +5 主要是小索引，而非大张量。
+
+主布局从 `[16,2] order[0,1]` 变成 `[1,32] order[1,0]`：
+
+- `order[1,0]` 让 16x128 的 dim1（行主序连续维）成为最快维，load 更可能
+  coalesced；
+- reduce 轴从 8 lane（2 threads × 4 warps）变成 128 lane，f64 的跨线程/shared
+  归约可能更贵。
+
+所以它**可能更快，也可能更慢**：5 个小 convert 的代价很小，主布局的
+coalescing/reduce 才是决定因素。已把 12 个正增量 cache hash 映射到
+**20 个 benchmark 行**（全部 `torch.float64`，input8..input47），清单在
+`verification/offline_ir_gate_scan/conv_positive_rows.tsv`。Tier0 结束后
+先测这些行，再决定是否需要改代码。
+
+> 本轮曾尝试 4 种 commit 层 convert 预算 guard，均因“只追 convert 数、
+> 没有计时证据”而回退；当前源码恢复到 `9b1cb348f`，不保留未验证的 guard。
+
+## 10.2 仍需正确 record 复跑的回退候选原始 `full_1201` 的 key-op 行（全部 `replay_fallback`，只能作线索）：
 
 | op | dtype | gap | gate |
 | --- | --- | ---: | --- |
