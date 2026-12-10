@@ -6,6 +6,20 @@
 > 3. **架构建议**（基于源码与 pipeline 的推断，需要后续实验）。
 > 不要把第 2/3 类当成已证明的收益。
 
+## 10.0 方法论修正：convert 数量 ≠ 性能
+
+`ttg.convert_layout` 只是一个 IR 计数：
+
+- 它可能走 register、shared memory，或被后续 pass 消掉；
+- 布局变化会同时改变 load/store coalescing、reduce 线程分布、shared
+  占用与 occupancy；
+- 因此 **convert 变少可能更慢，convert 变多也可能更快**。
+
+本轮的 `convolution_backward` 12 个“convert +3~+5”变体就是例子：它把
+16x128 的 load/reduce 链移到 `[1,32]`（reduce 轴 32 线程），代价是 16x1
+索引链多 5 个 convert。哪个更快必须用 GPU 计时，不能由 convert 数决定。
+
+
 ## 10.1 已修复算子的剩余空间
 
 ### perf_sort（当前 +4.1% ~ +11.8%）
