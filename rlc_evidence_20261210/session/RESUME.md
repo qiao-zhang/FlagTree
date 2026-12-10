@@ -67,6 +67,16 @@ pass fixtures 8/8，`repro/test_evidence.py` 5/5，PPU build EXIT:0。
 - 当前环境有两个 GitHub PAT 曾出现在对话里，已从 session 导出中脱敏；
   请在新机器上**撤销/轮换**。
 
+## 当前推送状态
+
+```text
+FlagTree 代码:  rlc_enhance_ppu_v2      9b1cb348f
+FlagTree 备份:  rlc_evidence_20261210  04fc5bf3b（含 tar + session/）
+zl_bench:       ppu                    73a86ed
+```
+
+备份 tar sha：`db5c71cc2f206da63c8c91cce7c82d29283a34e86910b72aa227714b7ab4c188`。
+
 ## 另一台机器如何继续
 
 ```bash
