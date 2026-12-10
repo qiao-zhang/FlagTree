@@ -118,6 +118,40 @@ python3 ab_run.py --record runs/ppu/all_1104/base/main/flash_mla \
   --busy-gpu ignore --op-timeout 1200 --out /tmp/flash_mla_timing
 ```
 
+## 全 op 扫描的正增量：按 convert 张量尺寸分类
+
+对 14 个 `conv_gt0` op 做了全变体深扫，按新增 convert 的张量类型分两类：
+
+**A. 只有小索引 convert（代价低，优先快速确认）**
+
+| op | 新增 convert |
+| --- | --- |
+| `flash_mla` | 2 × `64x1xi32`（256B） |
+| `flash_attn_varlen_opt_func` | 4 × `64x1xi64`（512B） |
+| `convolution_overrideable` | 1 × `256x1xi32`（1KB） |
+| `perf_adaptive_avg_pool2d(_out)` | `64x1xi32` + `64xf32` |
+| `slow_conv2d_backward` | `1x32/1x64xi32` |
+| `topk_w8a16_fp8` | 4 × `512xi16` + 3 × `512xi1` |
+| `smm` | `1024xi64`（8KB）+ `1024xi1` |
+| `qwen4_qsa_mqa_paged_dot_vs_vendor` | 1 个（小） |
+
+**B. 含大/中张量 convert（重点计时）**
+
+| op | 新增 convert |
+| --- | --- |
+| `sparse_semi_structured_addmm` | 4 × `32x32xf32/f16/bf16`（约 4KB/个）+ mask |
+| `weight_int4pack_mm` | `64x64xf32/bf16/f16` 输出 convert + 3 × `32x1xi32` |
+| `slow_conv_transpose2d` | 9 × `256x32xi1` / 25 × `256x16xi1` → `#mma`（mask 转 MMA） |
+| `perf_fused_recurrent_gated_delta_rule` | `128x32xbf16`（8KB）+ 3 × `128xbf16` |
+
+处理原则：
+
+- A 类 convert 很小，按性质大概率不是回退；仍要计时确认，但优先级低于 B 类。
+- B 类含 4KB~16KB 的 shared round trip 或 mask→MMA，可能显著；先测 B 类，
+  再决定是否需要 stage/global 布局约束。
+- `slow_conv_transpose2d` 同时删掉了大量 `arith.andi/cmpi/expand_dims`，
+  可能是“把 mask 计算移到 MMA”的收益，不能只看 +9 convert。
+
 ## 判定与记录
 
 每个 op 记录：

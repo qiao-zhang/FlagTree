@@ -808,3 +808,102 @@ sparse_semi_structured_mm	sparse_semi_structured_mm_kernel	IK5JQN666P	0	layout/s
 sparse_semi_structured_mm	sparse_semi_structured_mm_kernel	MMSAMYYD4A	0	layout/spt change (needs timing)	spt=[1, 1, 1] tpw=[1, 1, 32] wpc=[1, 4, 1] ord=[2, 1, 0] | spt=[1, 1] tpw=[1, 32] wpc=[4, 1] ord=[1, 0]	spt=[1, 1, 8] tpw=[1, 8, 4] wpc=[1, 4, 1] ord=[2, 1, 0] | spt=[1, 8, 1] tpw=[8, 4, 1] wpc=[4, 1, 1] ord=[1, 0, 2]	torch.float16#0:64x64,torch.float16#1:128x128,torch.float16#2:256x128,torch.float16#3:512x512
 sparse_semi_structured_mm	sparse_semi_structured_mm_kernel	PGV4J7YQIG	1	more converts (needs timing; layout trade)	spt=[1, 1, 1] tpw=[1, 1, 32] wpc=[1, 4, 1] ord=[2, 1, 0] | spt=[1, 1] tpw=[1, 32] wpc=[4, 1] ord=[1, 0]	spt=[1, 1, 8] tpw=[1, 8, 4] wpc=[1, 4, 1] ord=[2, 1, 0] | spt=[1, 8, 1] tpw=[8, 4, 1] wpc=[4, 1, 1] ord=[1, 0, 2]	torch.float32#0:64x64,torch.float32#1:128x128,torch.float32#2:256x128,torch.float32#3:512x512
 flash_mla	flash_mla_attn_kernel	OJZQGSDW55	2	more converts (needs timing; small index converts)		spt=[1, 1] tpw=[32, 1] wpc=[8, 1] ord=[1, 0]	torch.bfloat16#0:1024,torch.bfloat16#1:2048,torch.bfloat16#2:4096,torch.bfloat16#3:8192,torch.bfloat16#4:16384
+convolution_overrideable	_conv2d_forward_kernel	4YRSXQM7AN	1	more converts (needs timing; see tensor sizes)		spt=[1, 1] tpw=[32, 1] wpc=[8, 1] ord=[1, 0]	torch.bfloat16#4:1024x1024x1024
+convolution_overrideable	_conv2d_forward_kernel	6I6AB2YZIX	0	more converts (needs timing; see tensor sizes)			torch.float32#4:1024x1024x1024
+convolution_overrideable	_conv2d_forward_kernel	CJRBIUJMIG	0	more converts (needs timing; see tensor sizes)			torch.float16#0:1073741824
+convolution_overrideable	_conv2d_forward_kernel	D7WJM6TI2C	0	more converts (needs timing; see tensor sizes)			torch.bfloat16#3:64x512x512
+convolution_overrideable	_conv2d_forward_kernel	DS3OZLCTQQ	0	more converts (needs timing; see tensor sizes)			torch.float16#3:64x512x512
+convolution_overrideable	_conv2d_forward_kernel	DWYJSYWQ3U	1	more converts (needs timing; see tensor sizes)		spt=[1, 1] tpw=[32, 1] wpc=[8, 1] ord=[1, 0]	torch.float16#4:1024x1024x1024
+convolution_overrideable	_conv2d_forward_kernel	IYYNCD5RQC	1	more converts (needs timing; see tensor sizes)		spt=[1, 1] tpw=[32, 1] wpc=[8, 1] ord=[1, 0]	torch.bfloat16#2:4096x4096
+convolution_overrideable	_conv2d_forward_kernel	JJTLQ5SSFU	1	more converts (needs timing; see tensor sizes)		spt=[1, 1] tpw=[32, 1] wpc=[8, 1] ord=[1, 0]	torch.bfloat16#1:64x64
+convolution_overrideable	_conv2d_forward_kernel	JUG6MWL77C	1	more converts (needs timing; see tensor sizes)		spt=[1, 1] tpw=[32, 1] wpc=[8, 1] ord=[1, 0]	torch.float16#2:4096x4096
+convolution_overrideable	_conv2d_forward_kernel	RW5CXEY6NF	0	more converts (needs timing; see tensor sizes)			torch.float32#0:1073741824
+convolution_overrideable	_conv2d_forward_kernel	TOZ26SR2WI	0	more converts (needs timing; see tensor sizes)			torch.float32#3:64x512x512
+convolution_overrideable	_conv2d_forward_kernel	WA436PBXES	0	more converts (needs timing; see tensor sizes)			torch.bfloat16#0:1073741824
+convolution_overrideable	_conv2d_forward_kernel	X6A7NU2EPZ	1	more converts (needs timing; see tensor sizes)		spt=[1, 1] tpw=[32, 1] wpc=[8, 1] ord=[1, 0]	torch.float16#1:64x64
+convolution_overrideable	_conv2d_forward_kernel	XVCOXXAJRZ	0	more converts (needs timing; see tensor sizes)			torch.float32#1:64x64,torch.float32#2:4096x4096
+flash_attn_varlen_opt_func	flash_varlen_fwd_kernel	BIJMLFQPJ5	4	more converts (needs timing; see tensor sizes)		spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[0, 1]	torch.float16#1:0123456789101112131415161718192021222324252627282930313_87945c57
+flash_attn_varlen_opt_func	flash_varlen_fwd_kernel	GWB72WODLN	0	more converts (needs timing; see tensor sizes)			torch.bfloat16#3:0512x512x16x8x128x16x2000xFalsexNone
+flash_attn_varlen_opt_func	flash_varlen_fwd_kernel	JLCC6HFPBB	4	more converts (needs timing; see tensor sizes)		spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[0, 1]	torch.bfloat16#1:0123456789101112131415161718192021222324252627282930313_87945c57
+flash_attn_varlen_opt_func	flash_varlen_fwd_kernel	KXPONGU2RK	4	more converts (needs timing; see tensor sizes)		spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[0, 1]	torch.bfloat16#2:01272x1170x16x8x128x16x2000xFalsexNone
+flash_attn_varlen_opt_func	flash_varlen_fwd_kernel	OAIK5YBIP5	4	more converts (needs timing; see tensor sizes)		spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[0, 1]	torch.float16#0:0123456789101112131415161718192021222324252627282930313_1206cd83
+flash_attn_varlen_opt_func	flash_varlen_fwd_kernel	Q4ZPEJ234G	4	more converts (needs timing; see tensor sizes)		spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[0, 1]	torch.bfloat16#0:0123456789101112131415161718192021222324252627282930313_1206cd83
+flash_attn_varlen_opt_func	flash_varlen_fwd_kernel	RMAN4YFNQT	0	more converts (needs timing; see tensor sizes)			torch.float16#3:0512x512x16x8x128x16x2000xFalsexNone
+flash_attn_varlen_opt_func	flash_varlen_fwd_kernel	VXY6IWOOPV	4	more converts (needs timing; see tensor sizes)		spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[0, 1]	torch.float16#2:01272x1170x16x8x128x16x2000xFalsexNone
+perf_adaptive_avg_pool2d	_adaptive_pool_windows	2XO6XD6C2W	5	more converts (needs timing; see tensor sizes)		spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[0, 1] | spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[1, 0]	torch.float32#0:1073741824
+perf_adaptive_avg_pool2d	_adaptive_pool_windows	4HHWEUAQWI	0	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]	spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[0, 1]	torch.float16#1:64x64
+perf_adaptive_avg_pool2d	_adaptive_pool_windows	CBMZXKOGJU	-1	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float16#2:4096x4096
+perf_adaptive_avg_pool2d	_adaptive_pool_windows	FDLJFFXGO6	5	more converts (needs timing; see tensor sizes)		spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[0, 1] | spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[1, 0]	torch.float16#0:1073741824
+perf_adaptive_avg_pool2d	_adaptive_pool_windows	FT2X4I5NSQ	2	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]	spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[0, 1] | spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[1, 0]	torch.float32#1:64x64
+perf_adaptive_avg_pool2d	_adaptive_pool_windows	MU3QYZW6M2	-1	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.bfloat16#3:64x512x512
+perf_adaptive_avg_pool2d	_adaptive_pool_windows	Q65TF2WZWO	0	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]	spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[0, 1]	torch.float32#4:1024x1024x1024
+perf_adaptive_avg_pool2d	_adaptive_pool_windows	SKPMN5BQBS	-1	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float32#2:4096x4096
+perf_adaptive_avg_pool2d	_adaptive_pool_windows	T67KMZVX4F	0	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]	spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[0, 1]	torch.bfloat16#1:64x64
+perf_adaptive_avg_pool2d	_adaptive_pool_windows	TXBR3ROIWQ	-1	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float16#4:1024x1024x1024
+perf_adaptive_avg_pool2d	_adaptive_pool_windows	UGUBQR6XZX	-1	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.bfloat16#2:4096x4096
+perf_adaptive_avg_pool2d	_adaptive_pool_windows	UT5BG3I4DU	5	more converts (needs timing; see tensor sizes)		spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[0, 1] | spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[1, 0]	torch.bfloat16#0:1073741824
+perf_adaptive_avg_pool2d	_adaptive_pool_windows	VQXBKX7RWB	-1	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.bfloat16#4:1024x1024x1024
+perf_adaptive_avg_pool2d	_adaptive_pool_windows	W2TOADJ5EC	-1	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float16#3:64x512x512
+perf_adaptive_avg_pool2d	_adaptive_pool_windows	Z5RBSVVZ4O	-1	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float32#3:64x512x512
+perf_adaptive_avg_pool2d_out	_adaptive_pool_windows	2XO6XD6C2W	5	more converts (needs timing; see tensor sizes)		spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[0, 1] | spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[1, 0]	torch.float32#0:1073741824
+perf_adaptive_avg_pool2d_out	_adaptive_pool_windows	4HHWEUAQWI	0	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]	spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[0, 1]	torch.float16#1:64x64
+perf_adaptive_avg_pool2d_out	_adaptive_pool_windows	CBMZXKOGJU	-1	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float16#2:4096x4096
+perf_adaptive_avg_pool2d_out	_adaptive_pool_windows	FDLJFFXGO6	5	more converts (needs timing; see tensor sizes)		spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[0, 1] | spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[1, 0]	torch.float16#0:1073741824
+perf_adaptive_avg_pool2d_out	_adaptive_pool_windows	FT2X4I5NSQ	2	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]	spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[0, 1] | spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[1, 0]	torch.float32#1:64x64
+perf_adaptive_avg_pool2d_out	_adaptive_pool_windows	MU3QYZW6M2	-1	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.bfloat16#3:64x512x512
+perf_adaptive_avg_pool2d_out	_adaptive_pool_windows	Q65TF2WZWO	0	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]	spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[0, 1]	torch.float32#4:1024x1024x1024
+perf_adaptive_avg_pool2d_out	_adaptive_pool_windows	SKPMN5BQBS	-1	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float32#2:4096x4096
+perf_adaptive_avg_pool2d_out	_adaptive_pool_windows	T67KMZVX4F	0	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]	spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[0, 1]	torch.bfloat16#1:64x64
+perf_adaptive_avg_pool2d_out	_adaptive_pool_windows	TXBR3ROIWQ	-1	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float16#4:1024x1024x1024
+perf_adaptive_avg_pool2d_out	_adaptive_pool_windows	UGUBQR6XZX	-1	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.bfloat16#2:4096x4096
+perf_adaptive_avg_pool2d_out	_adaptive_pool_windows	UT5BG3I4DU	5	more converts (needs timing; see tensor sizes)		spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[0, 1] | spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[1, 0]	torch.bfloat16#0:1073741824
+perf_adaptive_avg_pool2d_out	_adaptive_pool_windows	VQXBKX7RWB	-1	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.bfloat16#4:1024x1024x1024
+perf_adaptive_avg_pool2d_out	_adaptive_pool_windows	W2TOADJ5EC	-1	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float16#3:64x512x512
+perf_adaptive_avg_pool2d_out	_adaptive_pool_windows	Z5RBSVVZ4O	-1	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float32#3:64x512x512
+perf_fused_recurrent_gated_delta_rule	fused_recurrent_gated_delta_rule_large_t_fwd_kernel	COWKDVKAIB	-1	more converts (needs timing; see tensor sizes)			torch.bfloat16#2:184,torch.bfloat16#3:256,torch.bfloat16#4:512
+perf_fused_recurrent_gated_delta_rule	fused_recurrent_gated_delta_rule_fwd_sp_for_qwen3_next_kernel	WJLSZRUUGX	3	more converts (needs timing; see tensor sizes)		spt=[4, 1] tpw=[32, 1] wpc=[1, 1] ord=[0, 1]	torch.bfloat16#0:1,torch.bfloat16#1:64
+qwen4_qsa_mqa_paged_dot_vs_vendor	_qsa_mqa_paged_dot_kernel	D7CNWAW7F6	1	more converts (needs timing; see tensor sizes)		spt=[2, 2] tpw=[2, 16] wpc=[4, 1] ord=[1, 0]	torch.bfloat16#2:64
+qwen4_qsa_mqa_paged_dot_vs_vendor	_qsa_mqa_paged_dot_kernel	MS3HHER3AL	1	more converts (needs timing; see tensor sizes)		spt=[2, 2] tpw=[2, 16] wpc=[4, 1] ord=[1, 0]	torch.bfloat16#1:8
+qwen4_qsa_mqa_paged_dot_vs_vendor	_qsa_mqa_paged_dot_kernel	SI3GGWMONN	1	more converts (needs timing; see tensor sizes)		spt=[2, 2] tpw=[2, 16] wpc=[4, 1] ord=[1, 0]	torch.bfloat16#0:1
+slow_conv2d_backward	_gw_reduce_kernel	2RP7OWTVZS	1	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]	spt=[1, 1] tpw=[1, 32] wpc=[4, 1] ord=[1, 0]	torch.float32#0:1073741824
+slow_conv2d_backward	_gi_kernel	3XKV4HGL2G	2	more converts (needs timing; see tensor sizes)			torch.bfloat16#0:1073741824
+slow_conv2d_backward	_gi_kernel	64KWTS5TJG	2	more converts (needs timing; see tensor sizes)			torch.float16#0:1073741824
+slow_conv2d_backward	_gi_kernel	75HGGAQRYZ	2	more converts (needs timing; see tensor sizes)			torch.bfloat16#1:64x64
+slow_conv2d_backward	_gw_reduce_kernel	C7J5PVT7T4	2	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]	spt=[1, 1] tpw=[1, 32] wpc=[2, 2] ord=[1, 0]	torch.float32#1:64x64
+slow_conv2d_backward	_gw_reduce_kernel	JWAU7ZFDAX	2	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]	spt=[1, 1] tpw=[1, 32] wpc=[2, 2] ord=[1, 0]	torch.float16#1:64x64
+slow_conv2d_backward	_gw_reduce_kernel	KNIVNVZ7B4	1	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]	spt=[1, 1] tpw=[1, 32] wpc=[4, 1] ord=[1, 0]	torch.float16#0:1073741824
+slow_conv2d_backward	_gw_reduce_kernel	L2OFXRBEYG	2	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]	spt=[1, 1] tpw=[1, 32] wpc=[2, 2] ord=[1, 0]	torch.bfloat16#1:64x64
+slow_conv2d_backward	_gw_reduce_kernel	RRYCSBVBN5	1	more converts (needs timing; see tensor sizes)	spt=[1] tpw=[32] wpc=[4] ord=[0]	spt=[1, 1] tpw=[1, 32] wpc=[4, 1] ord=[1, 0]	torch.bfloat16#0:1073741824
+slow_conv2d_backward	_gi_kernel	UZBBL67IPY	2	more converts (needs timing; see tensor sizes)			torch.float16#1:64x64
+slow_conv_transpose2d	_sct2d_dot	2DZT3JHU7P	9	more converts (needs timing; see tensor sizes)			torch.float32#1:1x64x64x64x32x3x3x2x1,torch.float32#6:32x64x16x16x32x3x3x2x1
+slow_conv_transpose2d	_sct2d_dot	2YWQEBX7W5	9	more converts (needs timing; see tensor sizes)			torch.bfloat16#5:32x64x32x32x32x3x3x1x0
+slow_conv_transpose2d	_sct2d_dot	BUXQ7PMPOJ	0	more converts (needs timing; see tensor sizes)			torch.float32#0:1x64x128x128x64x3x3x1x1
+slow_conv_transpose2d	_sct2d_dot	GLTTK7W53J	0	more converts (needs timing; see tensor sizes)			torch.bfloat16#0:1x64x128x128x64x3x3x1x1
+slow_conv_transpose2d	_sct2d_dot	HDWTG3U4N4	25	more converts (needs timing; see tensor sizes)			torch.float32#3:8x16x64x64x16x5x5x2x2
+slow_conv_transpose2d	_sct2d_dot	HI6QEWV5UF	0	more converts (needs timing; see tensor sizes)			torch.bfloat16#2:4x32x32x32x32x3x3x2x1,torch.bfloat16#4:16x32x16x16x64x3x3x2x1
+slow_conv_transpose2d	_sct2d_dot	HNXZWVLN4E	9	more converts (needs timing; see tensor sizes)			torch.float32#2:4x32x32x32x32x3x3x2x1,torch.float32#4:16x32x16x16x64x3x3x2x1
+slow_conv_transpose2d	_sct2d_dot	I5D4VZCB35	0	more converts (needs timing; see tensor sizes)			torch.float16#2:4x32x32x32x32x3x3x2x1,torch.float16#4:16x32x16x16x64x3x3x2x1
+slow_conv_transpose2d	_sct2d_dot	IYBJSSPOK4	0	more converts (needs timing; see tensor sizes)			torch.float16#3:8x16x64x64x16x5x5x2x2
+slow_conv_transpose2d	_sct2d_dot	JHLBGS6TOT	9	more converts (needs timing; see tensor sizes)			torch.bfloat16#1:1x64x64x64x32x3x3x2x1,torch.bfloat16#6:32x64x16x16x32x3x3x2x1
+slow_conv_transpose2d	_sct2d_dot	KPEITM34EX	9	more converts (needs timing; see tensor sizes)			torch.float16#5:32x64x32x32x32x3x3x1x0
+slow_conv_transpose2d	_sct2d_dot	M3FF3HZ5M6	0	more converts (needs timing; see tensor sizes)			torch.bfloat16#3:8x16x64x64x16x5x5x2x2
+slow_conv_transpose2d	_sct2d_dot	MCG67M63S3	0	more converts (needs timing; see tensor sizes)			torch.float16#0:1x64x128x128x64x3x3x1x1
+slow_conv_transpose2d	_sct2d_dot	U5OJNEKIBS	9	more converts (needs timing; see tensor sizes)			torch.float16#1:1x64x64x64x32x3x3x2x1,torch.float16#6:32x64x16x16x32x3x3x2x1
+slow_conv_transpose2d	_sct2d_dot	YYYJN3AE3X	9	more converts (needs timing; see tensor sizes)			torch.float32#5:32x64x32x32x32x3x3x1x0
+smm	smm_coo_kernel	AIDRPTGRX3	0	more converts (needs timing; see tensor sizes)			torch.float32#2:256x256x256,torch.float32#3:512x128x256
+smm	smm_coo_kernel	NYYPNITOOE	0	more converts (needs timing; see tensor sizes)			torch.float32#0:64x64x64,torch.float32#4:1024x256x512
+smm	smm_compact_rows_kernel	PO4ICRV6XT	4	more converts (needs timing; see tensor sizes)		spt=[1] tpw=[32] wpc=[4] ord=[0]	torch.float32#0:64x64x64,torch.float32#1:128x128x128,torch.float32#2:256x256x256,torch.float32#3:512x128x256,torch.float32#4:1024x256x512
+smm	smm_coo_kernel	PR7DJ4KE5J	0	more converts (needs timing; see tensor sizes)			torch.float32#1:128x128x128
+smm	smm_mark_row_starts_kernel	QH24VS7SQP	0	more converts (needs timing; see tensor sizes)			torch.float32#0:64x64x64,torch.float32#1:128x128x128,torch.float32#2:256x256x256,torch.float32#3:512x128x256,torch.float32#4:1024x256x512
+sparse_semi_structured_addmm	sparse_semi_structured_addmm_kernel	J6PAIDHYLZ	1	more converts (needs timing; see tensor sizes)	spt=[1, 1, 1] tpw=[1, 1, 32] wpc=[1, 4, 1] ord=[2, 1, 0] | spt=[1, 1] tpw=[1, 32] wpc=[4, 1] ord=[1, 0]	spt=[1, 1, 8] tpw=[1, 8, 4] wpc=[1, 4, 1] ord=[2, 1, 0] | spt=[1, 8, 1] tpw=[8, 4, 1] wpc=[4, 1, 1] ord=[1, 0, 2]	torch.float32#0:64x64,torch.float32#1:128x128,torch.float32#2:256x128,torch.float32#3:512x512
+sparse_semi_structured_addmm	sparse_semi_structured_addmm_kernel	O5XZ5ZZSOQ	1	more converts (needs timing; see tensor sizes)	spt=[1, 1, 1] tpw=[1, 1, 32] wpc=[1, 4, 1] ord=[2, 1, 0] | spt=[1, 1] tpw=[1, 32] wpc=[4, 1] ord=[1, 0]	spt=[1, 1, 8] tpw=[1, 8, 4] wpc=[1, 4, 1] ord=[2, 1, 0] | spt=[1, 8, 1] tpw=[8, 4, 1] wpc=[4, 1, 1] ord=[1, 0, 2]	torch.float16#0:64x64,torch.float16#1:128x128,torch.float16#2:256x128,torch.float16#3:512x512
+sparse_semi_structured_addmm	sparse_semi_structured_addmm_kernel	Z6H4LFWXFK	1	more converts (needs timing; see tensor sizes)	spt=[1, 1, 1] tpw=[1, 1, 32] wpc=[1, 4, 1] ord=[2, 1, 0] | spt=[1, 1] tpw=[1, 32] wpc=[4, 1] ord=[1, 0]	spt=[1, 1, 8] tpw=[1, 8, 4] wpc=[1, 4, 1] ord=[2, 1, 0] | spt=[1, 8, 1] tpw=[8, 4, 1] wpc=[4, 1, 1] ord=[1, 0, 2]	torch.bfloat16#0:64x64,torch.bfloat16#1:128x128,torch.bfloat16#2:256x128,torch.bfloat16#3:512x512
+topk_w8a16_fp8	topk_fp8_two_group_packed_kernel	A3GPGBWRVP	0	more converts (needs timing; see tensor sizes)			torch.bfloat16#1:256x256x8,torch.bfloat16#8:256x256x8
+topk_w8a16_fp8	topk_merge_cand_kernel	DCWENFODYK	0	more converts (needs timing; see tensor sizes)			torch.bfloat16#6:8x32768x256,torch.bfloat16#13:8x32768x256
+topk_w8a16_fp8	topk_fp8_row_radix_tle_kernel	GY67757L47	0	more converts (needs timing; see tensor sizes)			torch.bfloat16#5:16x16384x128,torch.bfloat16#12:16x16384x128
+topk_w8a16_fp8	topk_fp8_row_radix_tle_large_kernel	HUHEP4DINO	7	more converts (needs timing; see tensor sizes)			torch.bfloat16#6:8x32768x256,torch.bfloat16#13:8x32768x256
+topk_w8a16_fp8	topk_fp8_row_radix_tle_kernel	RORY5R7A6S	0	more converts (needs timing; see tensor sizes)			torch.bfloat16#4:32x8192x64,torch.bfloat16#11:32x8192x64
+topk_w8a16_fp8	topk_fp8_row_radix_tle_kernel	SQIMQBXD7E	0	more converts (needs timing; see tensor sizes)			torch.bfloat16#3:64x4096x32,torch.bfloat16#10:64x4096x32
+weight_int4pack_mm	weight_int4pack_mm_kernel	ARZEP5TTMI	3	more converts (needs timing; see tensor sizes)		spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[1, 0]	torch.float32#0:16x32x128x64,torch.float32#1:32x64x256x64,torch.float32#2:64x128x256x64,torch.float32#3:64x128x512x128,torch.float32#4:128x256x512x128,torch.float32#5:128x256x1024x256,torch.float32#6:256x512x1024x256,torch.float32#7:512x1024x2048x256
+weight_int4pack_mm	weight_int4pack_mm_kernel	JVZ4JRBP6E	1	more converts (needs timing; see tensor sizes)		spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[1, 0]	torch.bfloat16#0:16x32x128x64,torch.bfloat16#1:32x64x256x64,torch.bfloat16#2:64x128x256x64,torch.bfloat16#3:64x128x512x128,torch.bfloat16#4:128x256x512x128,torch.bfloat16#5:128x256x1024x256,torch.bfloat16#6:256x512x1024x256,torch.bfloat16#7:512x1024x2048x256
+weight_int4pack_mm	weight_int4pack_mm_kernel	N4KL5MYEUZ	1	more converts (needs timing; see tensor sizes)		spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[1, 0]	torch.float16#0:16x32x128x64,torch.float16#1:32x64x256x64,torch.float16#2:64x128x256x64,torch.float16#3:64x128x512x128,torch.float16#4:128x256x512x128,torch.float16#5:128x256x1024x256,torch.float16#6:256x512x1024x256,torch.float16#7:512x1024x2048x256
