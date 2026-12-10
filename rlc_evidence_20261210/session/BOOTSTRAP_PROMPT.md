@@ -199,6 +199,12 @@ python3 ab_run.py --record runs/ppu/all_1104/base \
 - 任何 Tier0/Tier1 关键算子出现**确认**的 B 单独回退，就停下定位；
 - 两侧同时 timeout 不算 B 回退，但要在报告里列出。
 
+### P0.5：完成 guard build 的 6 轮 Tier0
+
+如果 `/tmp/opencode/tier0_guard_full` 不存在（机器已回收），先用当前 guard
+build 重跑完整 6 轮；若 mm 仍 slower，构建并测试 `docs/mm_guard_candidate.patch`
+（mm 6 轮 + sort/QR/any_dims + router/indexer + pass 8/8）。
+
 ### P1：按 TIMING_PLAN 做正确 record 计时
 
 先测 B 类（含大/中张量 convert）：

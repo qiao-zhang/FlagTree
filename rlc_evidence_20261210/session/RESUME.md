@@ -26,7 +26,9 @@
 
 - commit `677e07f6a`；bmm 从 5/5 slower 改善到 3 faster/1 same/1 slower；
 - sort/QR/any_dims、router_gemm、indexer 正向收益保留；
-- 完整 6 轮 Tier0（guard build）在 `tier0_guard_full` 运行。
+- **完整 6 轮 Tier0（guard build）尚未完成**：`/tmp/opencode/tier0_guard_full`；
+  机器若已回收需重跑。mm 由 small-component 删除 store convert；候选 guard 在
+  `docs/mm_guard_candidate.patch`（未编译/未测试）。
 
 ### 真实复跑（正确 record，1 轮，undecided）
 
@@ -53,7 +55,7 @@ pass fixtures 8/8，`repro/test_evidence.py` 5/5，PPU build EXIT:0。
 
 ## 未完成
 
-- 完整 6 轮 Tier0（`--op-timeout 7200`）仍在后台跑；上次检查 86/282。
+- 完整 6 轮 Tier0（bmm guard build）在 `tier0_guard_full` 运行；尚未完成。
   在它结束前**不要重新安装/覆盖当前 `triton` 包**，否则后续 A/B 子进程会
   用混合二进制，验收作废。
 - Tier0 结束后，按 `docs/TIMING_PLAN.md` 做正确 record 计时。
