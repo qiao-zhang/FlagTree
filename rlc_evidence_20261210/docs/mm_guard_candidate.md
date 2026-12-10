@@ -39,3 +39,16 @@ no_small conv=1  store #blocked1
 4. sort/QR/any_dims 6 轮；
 5. router_gemm/indexer 6 轮；
 6. 若 mm 改善且正向不丢，提交；否则回退候选。
+
+## Pass 级验证（候选，临时包）
+
+用临时 wheel（未安装到 site-packages）验证：
+
+```text
+mm 16x1024x1024x1024:
+  candidate conv=1  store #blocked1   （保留 convert）
+verify_pass.py: 8/8 PASS
+```
+
+第一次实现漏了 `producerConeReachesDot` 穿过 `ConvertLayoutOp`，导致 mm 仍
+conv=0；补上后命中。正式 mm 6 轮计时仍需等完整 Tier0 结束、安装候选后执行。
