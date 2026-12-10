@@ -7,14 +7,14 @@
 
 | 优化类别 | 应用芯片 | 应用算子 | 性能提升 |
 | --- | --- | --- | --- |
-| 指令重排优化 | PPU | mm | 1.01x-1.09x |
-| 指令重排优化 | PPU | addmm | 1.00x-1.06x |
-| 指令重排优化 | PPU | bmm | 1.01x-1.05x |
-| 指令重排优化 | PPU | perf_router_gemm | 1.01x-1.43x |
-| 指令重排优化 | PPU | indexer_k_quant_and_cache | 1.03x-1.19x |
-| 线程化优化 | PPU | perf_sort | 1.05x-1.13x |
-| 线程化优化 | PPU | linalg_qr | 1.09x-1.10x |
-| 布局选择优化 | PPU | any_dims | 3.2x（0.31x→1.00x，回退修复） |
+| RLC增强 | PPU | mm | 1.01x-1.09x |
+| RLC增强 | PPU | addmm | 1.00x-1.06x |
+| RLC增强 | PPU | bmm | 1.01x-1.05x |
+| RLC增强 | PPU | perf_router_gemm | 1.01x-1.43x |
+| RLC增强 | PPU | indexer_k_quant_and_cache | 1.03x-1.19x |
+| RLC增强 | PPU | perf_sort | 1.05x-1.13x |
+| RLC增强 | PPU | linalg_qr | 1.09x-1.10x |
+| RLC增强 | PPU | any_dims | 3.2x（0.31x→1.00x，回退修复） |
 
 ## 数据来源（全部为 6 轮 median）
 
@@ -29,15 +29,15 @@
 | linalg_qr | 3 行 | 3 faster | +8.90% / +9.71% / +9.76% | `verification/mm_guard_result/qr_rows.csv` |
 | any_dims | 1 行 | same（+0.05%） | 修复前 -68.6% | `verification/tier0_6r.md` |
 
-## 类别说明
+## RLC增强包含的改动
 
-- **指令重排优化**：RemoveLayoutConversions 增强，消除冗余 layout convert
-  （寄存器重排/共享内存往返）并保留 one-shot store 的 coalesced 布局；
-  对应提交 `9b1cb348f`、`677e07f6a`、`bd1fd75bb`。
-- **线程化优化**：reduce/scan 候选剪枝，避免 reduce 轴单线程化
-  （`threadsPerWarp[axis] >= 16`）；对应 `9b1cb348f` 的 P1。
-- **布局选择优化**：duplicable-load remat 限定在 MMA 函数，避免
-  small-component 把地址链复制成 `[1,32]` 后被 TLE 选中；对应 P2。
+- RemoveLayoutConversions 增强，消除冗余 layout convert（寄存器重排/共享
+  内存往返），并保留 one-shot coalesced store 的布局；
+- reduce/scan 候选剪枝，避免 reduce 轴单线程化（`threadsPerWarp[axis] >= 16`）；
+- duplicable-load remat 限定在 MMA 函数，避免 small-component 把地址链
+  复制成 `[1,32]` 后被 TLE 选中。
+
+对应提交 `9b1cb348f`（P0/P1/P2）、`677e07f6a`（bmm）、`bd1fd75bb`（mm）。
 
 ## 限制
 
