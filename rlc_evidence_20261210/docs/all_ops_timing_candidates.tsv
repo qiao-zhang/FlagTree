@@ -1,0 +1,228 @@
+op	kernel	cache_hash	convert_delta	nature	removed_layouts	added_layouts	affected_rows
+any_dims	_any_dims_kernel_o1_r1	2RJW4HLOE7	-2	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[8] ord=[0]		torch.float16#3:64x512x512,torch.float16#4:1024x1024x1024,torch.float16#9:100x256x100,torch.float16#10:100x65536x100
+any_dims	_any_dims_kernel_o1_r1	7SVQA6CPCE	-2	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[8] ord=[0]		torch.bool#3:64x512x512,torch.bool#4:1024x1024x1024,torch.bool#9:100x256x100,torch.bool#10:100x65536x100
+any_dims	_any_dims_kernel_o1_r1	B6A6PQ7WVX	-2	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[8] ord=[0]		torch.float32#3:64x512x512,torch.float32#4:1024x1024x1024,torch.float32#9:100x256x100,torch.float32#10:100x65536x100
+any_dims	_any_dims_kernel_o1_r1	CIFP54CD7S	-2	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[8] ord=[0]		torch.bfloat16#3:64x512x512,torch.bfloat16#4:1024x1024x1024,torch.bfloat16#9:100x256x100,torch.bfloat16#10:100x65536x100
+any_dims	zeros_kernel	CJBTTWPAEQ	0	order/reorder only (needs timing)			torch.float16#3:64x512x512,torch.float16#4:1024x1024x1024,torch.float32#3:64x512x512,torch.float32#4:1024x1024x1024,torch.bfloat16#3:64x512x512,torch.bfloat16#4:1024x1024x1024,torch.bool#3:64x512x512,torch.bool#4:1024x1024x1024
+any_dims	any_kernel_1	CKV3LSKGVN	0	order/reorder only (needs timing)			torch.bfloat16#6:10000x256
+any_dims	any_kernel_1	DVYSLDZBCF	0	order/reorder only (needs timing)			torch.bfloat16#7:10000x65536
+any_dims	zeros_kernel	JFRUU6BR42	0	order/reorder only (needs timing)			torch.float16#8:100x1x100,torch.float16#9:100x256x100,torch.float16#10:100x65536x100,torch.float32#8:100x1x100,torch.float32#9:100x256x100,torch.float32#10:100x65536x100,torch.bfloat16#8:100x1x100,torch.bfloat16#9:100x256x100,torch.bfloat16#10:100x65536x100,torch.bool#8:100x1x100,torch.bool#9:100x256x100,torch.bool#10:100x65536x100
+any_dims	_any_dims_kernel_o1_r1	LDSHKCB3FL	-2	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.bfloat16#8:100x1x100
+any_dims	_any_dims_kernel_o1_r1	MVONZOD5RC	-2	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.bool#8:100x1x100
+any_dims	any_kernel_1	PEQ6PT2ZR5	0	order/reorder only (needs timing)			torch.bfloat16#1:1024x1024
+any_dims	_any_dims_kernel_o1_r1	QV45IYQSS7	-2	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float16#8:100x1x100
+any_dims	any_kernel_1	QVZSWTX4PH	0	order/reorder only (needs timing)			torch.bfloat16#2:4096x4096
+any_dims	_any_dims_kernel_o1_r1	ZVANLVHTMM	-2	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float32#8:100x1x100
+convolution_backward	_weight_gradient	2FFTAXTXQK	0	layout/spt change (needs timing)	spt=[1] tpw=[32] wpc=[4] ord=[0]	spt=[1, 1] tpw=[1, 32] wpc=[1, 4] ord=[1, 0]	torch.float16#33:input33,torch.float16#35:input35
+convolution_backward	_input_gradient_dot	2NP3VEQEKL	0	order/reorder only (needs timing)			torch.bfloat16#24:input24,torch.bfloat16#27:input27
+convolution_backward	_weight_gradient_dot	2OQCPHFEAQ	0	order/reorder only (needs timing)			torch.float32#21:input21,torch.float32#23:input23
+convolution_backward	_weight_gradient_dot	2SVDO72MSN	0	order/reorder only (needs timing)			torch.float16#41:input41,torch.float16#43:input43
+convolution_backward	_weight_gradient_dot	2X26WN76VX	0	order/reorder only (needs timing)			torch.float32#25:input25,torch.float32#27:input27
+convolution_backward	_merge_weight_gradient	2ZXU3HKT7E	0	order/reorder only (needs timing)			torch.float64#21:input21,torch.float64#23:input23
+convolution_backward	_input_gradient_dot	34HUUVLISF	0	order/reorder only (needs timing)			torch.float16#40:input40,torch.float16#43:input43
+convolution_backward	_weight_gradient	37BKFDWPF4	0	layout/spt change (needs timing)	spt=[1] tpw=[32] wpc=[4] ord=[0]	spt=[1, 1] tpw=[1, 32] wpc=[1, 4] ord=[1, 0]	torch.float16#37:input37,torch.float16#39:input39
+convolution_backward	_merge_weight_gradient	3K55OUYBZV	0	order/reorder only (needs timing)			torch.bfloat16#29:input29,torch.bfloat16#31:input31
+convolution_backward	_weight_gradient_dot	3UBA4BDRRO	0	order/reorder only (needs timing)			torch.float16#1:64x64,torch.float16#3:64x512x512
+convolution_backward	_merge_weight_gradient	4GK4KUHHVY	0	order/reorder only (needs timing)			torch.bfloat16#37:input37,torch.bfloat16#39:input39
+convolution_backward	_merge_weight_gradient	5A3GJOPNQU	0	order/reorder only (needs timing)			torch.float32#13:input13,torch.float32#15:input15
+convolution_backward	_weight_gradient	5IJ3EAPUNZ	-1	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float64#29:input29,torch.float64#31:input31
+convolution_backward	_weight_gradient_dot	5MKFIUP2DS	0	order/reorder only (needs timing)			torch.float16#25:input25,torch.float16#27:input27
+convolution_backward	_weight_gradient_dot	5R36VOX62P	0	order/reorder only (needs timing)			torch.bfloat16#25:input25,torch.bfloat16#27:input27
+convolution_backward	_weight_gradient_dot	64TLGMKDTB	0	order/reorder only (needs timing)			torch.float16#5:input5,torch.float16#7:input7
+convolution_backward	_weight_gradient	67XXIG6TFQ	0	layout/spt change (needs timing)	spt=[1] tpw=[32] wpc=[4] ord=[0]	spt=[1, 1] tpw=[1, 32] wpc=[1, 4] ord=[1, 0]	torch.bfloat16#37:input37,torch.bfloat16#39:input39
+convolution_backward	_input_gradient_dot	6ADGXKDYUY	0	order/reorder only (needs timing)			torch.float32#4:1024x1024x1024,torch.float32#7:input7
+convolution_backward	_input_gradient_dot	6BUOUIAPGN	0	order/reorder only (needs timing)			torch.float16#20:input20,torch.float16#23:input23
+convolution_backward	_merge_weight_gradient	6F753BYYYX	0	order/reorder only (needs timing)			torch.bfloat16#5:input5,torch.bfloat16#7:input7
+convolution_backward	_weight_gradient_dot	6PUYYYCBGU	0	order/reorder only (needs timing)			torch.float16#17:input17,torch.float16#19:input19
+convolution_backward	_weight_gradient	6TZA2VT4A4	3	more converts (needs timing; coalescing trade)	spt=[1, 1] tpw=[8, 4] wpc=[1, 4] ord=[0, 1]	spt=[1, 1] tpw=[1, 32] wpc=[1, 4] ord=[1, 0] | spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[0, 1] | spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[1, 0]	torch.float64#21:input21,torch.float64#23:input23
+convolution_backward	_input_gradient	6XWNLANVD3	5	more converts (needs timing; coalescing trade)	spt=[1, 1] tpw=[16, 2] wpc=[1, 4] ord=[0, 1]	spt=[1, 1] tpw=[1, 32] wpc=[1, 4] ord=[1, 0] | spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[1, 0]	torch.float64#24:input24,torch.float64#27:input27
+convolution_backward	_input_gradient_dot	74N5EOMA63	0	order/reorder only (needs timing)			torch.float32#44:input44,torch.float32#47:input47
+convolution_backward	_weight_gradient_dot	7HZUKRHPE3	0	order/reorder only (needs timing)			torch.float32#17:input17,torch.float32#19:input19
+convolution_backward	_input_gradient	7RGLICHHGJ	5	more converts (needs timing; coalescing trade)	spt=[1, 1] tpw=[16, 2] wpc=[1, 4] ord=[0, 1]	spt=[1, 1] tpw=[1, 32] wpc=[1, 4] ord=[1, 0] | spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[1, 0]	torch.float64#44:input44,torch.float64#47:input47
+convolution_backward	_merge_weight_gradient	7SZF25FNGT	0	order/reorder only (needs timing)			torch.float16#21:input21,torch.float16#23:input23
+convolution_backward	_input_gradient_dot	ADG7QTT3LD	0	order/reorder only (needs timing)			torch.float16#24:input24,torch.float16#27:input27
+convolution_backward	_weight_gradient_dot	BCSLIUICX7	0	order/reorder only (needs timing)			torch.bfloat16#41:input41,torch.bfloat16#43:input43
+convolution_backward	_input_gradient_dot	BD56YCQKGE	0	order/reorder only (needs timing)			torch.bfloat16#40:input40,torch.bfloat16#43:input43
+convolution_backward	_weight_gradient	C7GURJS2FH	-1	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float64#5:input5,torch.float64#7:input7
+convolution_backward	_input_gradient_dot	CGFD5CXZ64	0	order/reorder only (needs timing)			torch.bfloat16#28:input28,torch.bfloat16#31:input31
+convolution_backward	_input_gradient_dot	CMWPRIVVGD	0	order/reorder only (needs timing)			torch.float32#12:input12,torch.float32#15:input15
+convolution_backward	_input_gradient_dot	CMXXXYFS7G	0	order/reorder only (needs timing)			torch.bfloat16#0:1073741824,torch.bfloat16#3:64x512x512
+convolution_backward	_weight_gradient_dot	COUM7IWBIQ	0	order/reorder only (needs timing)			torch.float32#45:input45,torch.float32#47:input47
+convolution_backward	_merge_weight_gradient	CR2KTW47JA	0	order/reorder only (needs timing)			torch.float64#25:input25,torch.float64#27:input27
+convolution_backward	_merge_weight_gradient	CRBDZDVBMN	0	order/reorder only (needs timing)			torch.float16#9:input9,torch.float16#11:input11
+convolution_backward	_merge_weight_gradient	CUXCVTEUTN	0	order/reorder only (needs timing)			torch.bfloat16#25:input25,torch.bfloat16#27:input27
+convolution_backward	_input_gradient_dot	CXDGTKNCDO	0	order/reorder only (needs timing)			torch.float32#24:input24,torch.float32#27:input27
+convolution_backward	_weight_gradient	D4A42757B3	0	layout/spt change (needs timing)	spt=[1] tpw=[32] wpc=[4] ord=[0]	spt=[1, 1] tpw=[1, 32] wpc=[1, 4] ord=[1, 0]	torch.bfloat16#33:input33,torch.bfloat16#35:input35
+convolution_backward	_merge_weight_gradient	DNMZVHMUI2	0	order/reorder only (needs timing)			torch.bfloat16#33:input33,torch.bfloat16#35:input35
+convolution_backward	_merge_weight_gradient	DUKPQ2JYMS	0	order/reorder only (needs timing)			torch.float16#33:input33,torch.float16#35:input35
+convolution_backward	_input_gradient_dot	E2Y7LKO4CN	0	order/reorder only (needs timing)			torch.bfloat16#44:input44,torch.bfloat16#47:input47
+convolution_backward	_bias_gradient	EOITAPXV7Y	0	order/reorder only (needs timing)			torch.float32#10:input10,torch.float32#11:input11,torch.float32#14:input14,torch.float32#15:input15,torch.float32#26:input26,torch.float32#27:input27,torch.float32#30:input30,torch.float32#31:input31,torch.float32#34:input34,torch.float32#35:input35,torch.float32#38:input38,torch.float32#39:input39
+convolution_backward	_weight_gradient_dot	EXGKGYOSL2	0	order/reorder only (needs timing)			torch.bfloat16#21:input21,torch.bfloat16#23:input23
+convolution_backward	_input_gradient_dot	F6FM6VLWQO	0	order/reorder only (needs timing)			torch.float16#16:input16,torch.float16#19:input19
+convolution_backward	_input_gradient_dot	FC55KG2IER	0	order/reorder only (needs timing)			torch.float16#0:1073741824,torch.float16#3:64x512x512
+convolution_backward	_weight_gradient_dot	FE5DVXNOCI	0	order/reorder only (needs timing)			torch.float16#9:input9,torch.float16#11:input11
+convolution_backward	_weight_gradient	FIT2ZMT6Z5	-1	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float64#37:input37,torch.float64#39:input39
+convolution_backward	_merge_weight_gradient	FNUKDZKEPD	0	order/reorder only (needs timing)			torch.float16#37:input37,torch.float16#39:input39
+convolution_backward	_weight_gradient	G3DDT43MML	-1	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float64#9:input9,torch.float64#11:input11
+convolution_backward	_weight_gradient_dot	G7LYU4ZLXA	0	order/reorder only (needs timing)			torch.bfloat16#13:input13,torch.bfloat16#15:input15
+convolution_backward	_merge_weight_gradient	G7Y3GG6INA	0	order/reorder only (needs timing)			torch.float64#13:input13,torch.float64#15:input15
+convolution_backward	_input_gradient_dot	GU3EZNVRO3	0	order/reorder only (needs timing)			torch.float32#28:input28,torch.float32#31:input31
+convolution_backward	_input_gradient_dot	H6DWCQ4WMQ	0	order/reorder only (needs timing)			torch.float32#8:input8,torch.float32#11:input11
+convolution_backward	_merge_weight_gradient	HADPN7XXRP	0	order/reorder only (needs timing)			torch.float32#33:input33,torch.float32#35:input35
+convolution_backward	_weight_gradient	HCYNYOSJMS	-1	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float64#13:input13,torch.float64#15:input15
+convolution_backward	_input_gradient_dot	HFLGQMDCJS	0	order/reorder only (needs timing)			torch.float16#44:input44,torch.float16#47:input47
+convolution_backward	_merge_weight_gradient	HKY44BFEJZ	0	order/reorder only (needs timing)			torch.float32#17:input17,torch.float32#19:input19
+convolution_backward	_weight_gradient_dot	HTJZAP6RFD	0	order/reorder only (needs timing)			torch.bfloat16#45:input45,torch.bfloat16#47:input47
+convolution_backward	_weight_gradient_dot	IBNILX3F6M	0	order/reorder only (needs timing)			torch.float32#13:input13,torch.float32#15:input15
+convolution_backward	_weight_gradient_dot	IJTXY2IDBJ	0	order/reorder only (needs timing)			torch.float16#45:input45,torch.float16#47:input47
+convolution_backward	_input_gradient	IR6AEYXVYD	-1	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float64#0:1073741824,torch.float64#3:64x512x512
+convolution_backward	_weight_gradient_dot	J7PHE3AHZB	0	order/reorder only (needs timing)			torch.bfloat16#9:input9,torch.bfloat16#11:input11
+convolution_backward	_input_gradient_dot	JDFFU2Z4MC	0	order/reorder only (needs timing)			torch.float16#12:input12,torch.float16#15:input15
+convolution_backward	_merge_weight_gradient	JWDM3ZWJK7	0	order/reorder only (needs timing)			torch.float32#9:input9,torch.float32#11:input11
+convolution_backward	_merge_weight_gradient	K2FFXP6DVZ	0	order/reorder only (needs timing)			torch.float64#33:input33,torch.float64#35:input35
+convolution_backward	_merge_weight_gradient	K4WROKAXXV	0	order/reorder only (needs timing)			torch.float32#29:input29,torch.float32#31:input31
+convolution_backward	_weight_gradient	KENPKP435D	3	more converts (needs timing; coalescing trade)	spt=[1] tpw=[32] wpc=[4] ord=[0]	spt=[1, 1] tpw=[1, 32] wpc=[1, 4] ord=[1, 0] | spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[0, 1] | spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[1, 0]	torch.float64#41:input41,torch.float64#43:input43
+convolution_backward	_merge_weight_gradient	KZR47CBSGP	0	order/reorder only (needs timing)			torch.float32#1:64x64,torch.float32#3:64x512x512
+convolution_backward	_merge_weight_gradient	L532SZMUCI	0	order/reorder only (needs timing)			torch.bfloat16#17:input17,torch.bfloat16#19:input19
+convolution_backward	_merge_weight_gradient	LM45S5PID5	0	order/reorder only (needs timing)			torch.bfloat16#9:input9,torch.bfloat16#11:input11
+convolution_backward	_input_gradient	LMDCGYKRQC	5	more converts (needs timing; coalescing trade)	spt=[1, 1] tpw=[16, 2] wpc=[1, 4] ord=[0, 1]	spt=[1, 1] tpw=[1, 32] wpc=[1, 4] ord=[1, 0] | spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[1, 0]	torch.float64#8:input8,torch.float64#11:input11
+convolution_backward	_input_gradient	M2JLPL4ZB4	6	more converts (needs timing; coalescing trade)	spt=[1, 1] tpw=[16, 2] wpc=[1, 4] ord=[0, 1]	spt=[1, 1] tpw=[1, 32] wpc=[1, 4] ord=[1, 0] | spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[1, 0]	torch.float64#20:input20,torch.float64#23:input23
+convolution_backward	_bias_gradient	MABKI3YJYM	0	order/reorder only (needs timing)			torch.float16#10:input10,torch.float16#11:input11,torch.float16#14:input14,torch.float16#15:input15,torch.float16#26:input26,torch.float16#27:input27,torch.float16#30:input30,torch.float16#31:input31,torch.float16#34:input34,torch.float16#35:input35,torch.float16#38:input38,torch.float16#39:input39
+convolution_backward	_input_gradient_dot	MEB5R7CNAA	0	order/reorder only (needs timing)			torch.float32#40:input40,torch.float32#43:input43
+convolution_backward	_merge_weight_gradient	MM77JR7LJR	0	order/reorder only (needs timing)			torch.float32#5:input5,torch.float32#7:input7
+convolution_backward	_weight_gradient_dot	MMN66WTYS4	0	order/reorder only (needs timing)			torch.float32#5:input5,torch.float32#7:input7
+convolution_backward	_input_gradient	MVH7VWLIZF	5	more converts (needs timing; coalescing trade)	spt=[1, 1] tpw=[16, 2] wpc=[1, 4] ord=[0, 1]	spt=[1, 1] tpw=[1, 32] wpc=[1, 4] ord=[1, 0] | spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[1, 0]	torch.float64#28:input28,torch.float64#31:input31
+convolution_backward	_input_gradient_dot	NACC3YE3JI	0	order/reorder only (needs timing)			torch.float32#20:input20,torch.float32#23:input23
+convolution_backward	_weight_gradient_dot	NRBQAT5JOJ	0	order/reorder only (needs timing)			torch.float32#9:input9,torch.float32#11:input11
+convolution_backward	_bias_gradient	NTEWZIB3RM	0	order/reorder only (needs timing)			torch.float64#10:input10,torch.float64#11:input11,torch.float64#14:input14,torch.float64#15:input15,torch.float64#26:input26,torch.float64#27:input27,torch.float64#30:input30,torch.float64#31:input31,torch.float64#34:input34,torch.float64#35:input35,torch.float64#38:input38,torch.float64#39:input39
+convolution_backward	_merge_weight_gradient	NUDHOH5VLK	0	order/reorder only (needs timing)			torch.float16#1:64x64,torch.float16#3:64x512x512
+convolution_backward	_input_gradient	NUUE3A7IMT	5	more converts (needs timing; coalescing trade)	spt=[1, 1] tpw=[16, 2] wpc=[1, 4] ord=[0, 1]	spt=[1, 1] tpw=[1, 32] wpc=[1, 4] ord=[1, 0] | spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[1, 0]	torch.float64#12:input12,torch.float64#15:input15
+convolution_backward	_input_gradient_dot	NX72NUI7JE	0	order/reorder only (needs timing)			torch.float32#0:1073741824,torch.float32#3:64x512x512
+convolution_backward	_weight_gradient_dot	O5GU6JVKYD	0	order/reorder only (needs timing)			torch.float16#21:input21,torch.float16#23:input23
+convolution_backward	_merge_weight_gradient	ODUGNE5G7T	0	order/reorder only (needs timing)			torch.float32#21:input21,torch.float32#23:input23
+convolution_backward	_merge_weight_gradient	OTMJYS4VIK	0	order/reorder only (needs timing)			torch.float64#37:input37,torch.float64#39:input39
+convolution_backward	_weight_gradient_dot	P6X66EQ2U6	0	order/reorder only (needs timing)			torch.bfloat16#1:64x64,torch.bfloat16#3:64x512x512
+convolution_backward	_weight_gradient_dot	PFX7OBEXDF	0	order/reorder only (needs timing)			torch.bfloat16#29:input29,torch.bfloat16#31:input31
+convolution_backward	_weight_gradient	PJIREUBXMU	-1	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float64#1:64x64,torch.float64#3:64x512x512
+convolution_backward	_merge_weight_gradient	PLMD7SOGAI	0	order/reorder only (needs timing)			torch.float64#17:input17,torch.float64#19:input19
+convolution_backward	_merge_weight_gradient	PUPCXNLUK5	0	order/reorder only (needs timing)			torch.float16#25:input25,torch.float16#27:input27
+convolution_backward	_input_gradient_dot	PY5M4RIB7X	0	order/reorder only (needs timing)			torch.float16#8:input8,torch.float16#11:input11
+convolution_backward	_merge_weight_gradient	Q3QJGA7QVN	0	order/reorder only (needs timing)			torch.float16#5:input5,torch.float16#7:input7
+convolution_backward	_input_gradient_dot	QKED3UX7P5	0	order/reorder only (needs timing)			torch.float16#4:1024x1024x1024,torch.float16#7:input7
+convolution_backward	_merge_weight_gradient	QPQGXBYWWK	0	order/reorder only (needs timing)			torch.float16#13:input13,torch.float16#15:input15
+convolution_backward	_input_gradient	QQVJ4MPG2Y	5	more converts (needs timing; coalescing trade)	spt=[1, 1] tpw=[16, 2] wpc=[1, 4] ord=[0, 1]	spt=[1, 1] tpw=[1, 32] wpc=[1, 4] ord=[1, 0] | spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[1, 0]	torch.float64#40:input40,torch.float64#43:input43
+convolution_backward	_bias_gradient	QTQPYPPGSR	0	order/reorder only (needs timing)			torch.bfloat16#10:input10,torch.bfloat16#11:input11,torch.bfloat16#14:input14,torch.bfloat16#15:input15,torch.bfloat16#26:input26,torch.bfloat16#27:input27,torch.bfloat16#30:input30,torch.bfloat16#31:input31,torch.bfloat16#34:input34,torch.bfloat16#35:input35,torch.bfloat16#38:input38,torch.bfloat16#39:input39
+convolution_backward	_weight_gradient	R32DBXN6PN	3	more converts (needs timing; coalescing trade)	spt=[1, 1] tpw=[8, 4] wpc=[1, 4] ord=[0, 1]	spt=[1, 1] tpw=[1, 32] wpc=[1, 4] ord=[1, 0] | spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[0, 1] | spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[1, 0]	torch.float64#17:input17,torch.float64#19:input19
+convolution_backward	_weight_gradient_dot	RCXLKJRKSV	0	order/reorder only (needs timing)			torch.bfloat16#17:input17,torch.bfloat16#19:input19
+convolution_backward	_input_gradient	RL4MV3DPA5	6	more converts (needs timing; coalescing trade)	spt=[1, 1] tpw=[16, 2] wpc=[1, 4] ord=[0, 1]	spt=[1, 1] tpw=[1, 32] wpc=[1, 4] ord=[1, 0] | spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[1, 0]	torch.float64#16:input16,torch.float64#19:input19
+convolution_backward	_input_gradient_dot	RVTO5DB3KA	0	order/reorder only (needs timing)			torch.bfloat16#4:1024x1024x1024,torch.bfloat16#7:input7
+convolution_backward	_merge_weight_gradient	RW7YE7ZEJT	0	order/reorder only (needs timing)			torch.float32#37:input37,torch.float32#39:input39
+convolution_backward	_weight_gradient	SEIDRUU2TG	-1	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float32#33:input33,torch.float32#35:input35
+convolution_backward	_merge_weight_gradient	SPOGDD5N6Z	0	order/reorder only (needs timing)			torch.float64#29:input29,torch.float64#31:input31
+convolution_backward	_weight_gradient_dot	SX3JOCNOJ2	0	order/reorder only (needs timing)			torch.float16#13:input13,torch.float16#15:input15
+convolution_backward	_weight_gradient_dot	T4S3Y5S2LU	0	order/reorder only (needs timing)			torch.bfloat16#5:input5,torch.bfloat16#7:input7
+convolution_backward	_input_gradient_dot	TDJFOWSUQI	0	order/reorder only (needs timing)			torch.bfloat16#12:input12,torch.bfloat16#15:input15
+convolution_backward	_input_gradient_dot	TXS4D4KFWS	0	order/reorder only (needs timing)			torch.float16#28:input28,torch.float16#31:input31
+convolution_backward	_weight_gradient_dot	UDF3QUNSM3	0	order/reorder only (needs timing)			torch.float32#41:input41,torch.float32#43:input43
+convolution_backward	_merge_weight_gradient	UYN5YVLSH7	0	order/reorder only (needs timing)			torch.float32#25:input25,torch.float32#27:input27
+convolution_backward	_weight_gradient_dot	VIYJHUWE2I	0	order/reorder only (needs timing)			torch.float32#1:64x64,torch.float32#3:64x512x512
+convolution_backward	_input_gradient_dot	VKZL7BEVOY	0	order/reorder only (needs timing)			torch.float32#16:input16,torch.float32#19:input19
+convolution_backward	_weight_gradient	VMDZ7MF3JA	3	more converts (needs timing; coalescing trade)	spt=[1] tpw=[32] wpc=[4] ord=[0]	spt=[1, 1] tpw=[1, 32] wpc=[1, 4] ord=[1, 0] | spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[0, 1] | spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[1, 0]	torch.float64#45:input45,torch.float64#47:input47
+convolution_backward	_merge_weight_gradient	VNIV6YGBBR	0	order/reorder only (needs timing)			torch.bfloat16#1:64x64,torch.bfloat16#3:64x512x512
+convolution_backward	_weight_gradient	VNZPKVONNJ	-1	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float32#37:input37,torch.float32#39:input39
+convolution_backward	_merge_weight_gradient	VSYGWN4SK3	0	order/reorder only (needs timing)			torch.float16#29:input29,torch.float16#31:input31
+convolution_backward	_weight_gradient_dot	VWNRXPACP2	0	order/reorder only (needs timing)			torch.float16#29:input29,torch.float16#31:input31
+convolution_backward	_input_gradient_dot	W2MMKG4AJJ	0	order/reorder only (needs timing)			torch.bfloat16#8:input8,torch.bfloat16#11:input11
+convolution_backward	_input_gradient_dot	W3JTR3ZTQJ	0	order/reorder only (needs timing)			torch.bfloat16#20:input20,torch.bfloat16#23:input23
+convolution_backward	_merge_weight_gradient	WGH6B6HC3H	0	order/reorder only (needs timing)			torch.float64#9:input9,torch.float64#11:input11
+convolution_backward	_weight_gradient	WWMYDSGRUX	-1	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float64#25:input25,torch.float64#27:input27
+convolution_backward	_input_gradient	X57FTQWHFZ	-1	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float64#4:1024x1024x1024,torch.float64#7:input7
+convolution_backward	_weight_gradient	XC7R7H366U	-1	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float64#33:input33,torch.float64#35:input35
+convolution_backward	_merge_weight_gradient	XDU7IYF6GA	0	order/reorder only (needs timing)			torch.float16#17:input17,torch.float16#19:input19
+convolution_backward	_weight_gradient_dot	YBVGKKNMXA	0	order/reorder only (needs timing)			torch.float32#29:input29,torch.float32#31:input31
+convolution_backward	_merge_weight_gradient	YDUZFPS4W7	0	order/reorder only (needs timing)			torch.bfloat16#21:input21,torch.bfloat16#23:input23
+convolution_backward	_input_gradient_dot	YT6SXDQU36	0	order/reorder only (needs timing)			torch.bfloat16#16:input16,torch.bfloat16#19:input19
+convolution_backward	_merge_weight_gradient	YVXWKNTEP3	0	order/reorder only (needs timing)			torch.bfloat16#13:input13,torch.bfloat16#15:input15
+embedding_renorm_	embedding_renorm_kernel	3KVJFOWFTE	0	order/reorder only (needs timing)			torch.bfloat16#1:4096x256,torch.bfloat16#2:16384x256,torch.bfloat16#4:50000x256
+embedding_renorm_	compute_global_hist_kernel	3TYUSVW72N	0	layout/spt change (needs timing)	spt=[1, 1] tpw=[1, 32] wpc=[1, 4] ord=[1, 0]	spt=[1, 2] tpw=[1, 32] wpc=[1, 4] ord=[1, 0]	torch.float16#4:50000x256,torch.float16#5:50000x512,torch.float32#4:50000x256,torch.float32#5:50000x512,torch.bfloat16#4:50000x256,torch.bfloat16#5:50000x512
+embedding_renorm_	embedding_renorm_kernel	4AJAD5VFS4	0	order/reorder only (needs timing)			torch.bfloat16#0:1024x128
+embedding_renorm_	embedding_renorm_kernel	BASNWUKRVQ	0	order/reorder only (needs timing)			torch.float16#0:1024x128
+embedding_renorm_	zeros_kernel	CJBTTWPAEQ	0	order/reorder only (needs timing)			torch.float16#0:1024x128,torch.float16#1:4096x256,torch.float16#2:16384x256,torch.float16#3:32768x512,torch.float16#4:50000x256,torch.float16#5:50000x512,torch.float32#0:1024x128,torch.float32#1:4096x256,torch.float32#2:16384x256,torch.float32#3:32768x512,torch.float32#4:50000x256,torch.float32#5:50000x512,torch.bfloat16#0:1024x128,torch.bfloat16#1:4096x256,torch.bfloat16#2:16384x256,torch.bfloat16#3:32768x512,torch.bfloat16#4:50000x256,torch.bfloat16#5:50000x512
+embedding_renorm_	compute_global_hist_kernel	FWYFGHITGS	0	layout/spt change (needs timing)	spt=[1, 1] tpw=[1, 32] wpc=[1, 4] ord=[1, 0]	spt=[1, 2] tpw=[1, 32] wpc=[1, 4] ord=[1, 0]	torch.float16#0:1024x128,torch.float16#1:4096x256,torch.float16#2:16384x256,torch.float16#3:32768x512,torch.float32#0:1024x128,torch.float32#1:4096x256,torch.float32#2:16384x256,torch.float32#3:32768x512,torch.bfloat16#0:1024x128,torch.bfloat16#1:4096x256,torch.bfloat16#2:16384x256,torch.bfloat16#3:32768x512
+embedding_renorm_	embedding_renorm_kernel	IRBBRQSQUN	0	order/reorder only (needs timing)			torch.bfloat16#3:32768x512,torch.bfloat16#5:50000x512
+embedding_renorm_	embedding_renorm_kernel	WAWOQOLSCB	0	order/reorder only (needs timing)			torch.float16#3:32768x512,torch.float16#5:50000x512
+embedding_renorm_	embedding_renorm_kernel	XIXUIKIFGF	0	order/reorder only (needs timing)			torch.float16#1:4096x256,torch.float16#2:16384x256,torch.float16#4:50000x256
+embedding_renorm_	fill_scalar_func_kernel_rank_1	XMI4VRT2ID	0	order/reorder only (needs timing)			torch.float16#4:50000x256,torch.float16#5:50000x512,torch.float32#4:50000x256,torch.float32#5:50000x512,torch.bfloat16#4:50000x256,torch.bfloat16#5:50000x512
+isin	isin_by_comparation_kernel	6TQ3PCC3I5	0	layout/spt change (needs timing)	spt=[4, 1] tpw=[1, 32] wpc=[1, 4] ord=[0, 1]	spt=[1, 1] tpw=[1, 32] wpc=[1, 4] ord=[1, 0]	torch.int32#0:64x64,torch.int32#5:10000x1
+isin	local_quick_unique_flat_kernel	A6ULTTVL7M	0	order/reorder only (needs timing)			torch.int16#4:1024x65536
+isin	fill_scalar_func_kernel_rank_1	BUZRNMYRLO	0	order/reorder only (needs timing)			torch.int16#1:256x256,torch.int16#2:1024x1024,torch.int16#3:4096x4096,torch.int16#4:1024x65536,torch.int16#6:10000x256,torch.int32#1:256x256,torch.int32#2:1024x1024,torch.int32#3:4096x4096,torch.int32#4:1024x65536,torch.int32#6:10000x256
+isin	fill_scalar_func_kernel_rank_1	CHJRNS67PW	0	order/reorder only (needs timing)			
+isin	zeros_kernel	CJBTTWPAEQ	0	order/reorder only (needs timing)			torch.int16#1:256x256,torch.int16#2:1024x1024,torch.int16#3:4096x4096,torch.int16#4:1024x65536,torch.int16#6:10000x256,torch.int32#1:256x256,torch.int32#2:1024x1024,torch.int32#3:4096x4096,torch.int32#4:1024x65536,torch.int32#6:10000x256
+isin	compute_global_hist_kernel	CT2BN3745Q	0	layout/spt change (needs timing)	spt=[1, 1] tpw=[1, 32] wpc=[1, 4] ord=[1, 0]	spt=[1, 4] tpw=[1, 32] wpc=[1, 4] ord=[1, 0]	torch.int32#1:256x256,torch.int32#2:1024x1024,torch.int32#3:4096x4096,torch.int32#4:1024x65536,torch.int32#6:10000x256
+isin	global_quick_unique_flat_kernel	DG6XAS4YOB	0	order/reorder only (needs timing)			torch.int32#3:4096x4096
+isin	compute_global_hist_kernel	HLH7QIK7WX	0	layout/spt change (needs timing)	spt=[1, 1] tpw=[1, 32] wpc=[1, 4] ord=[1, 0]	spt=[1, 8] tpw=[1, 32] wpc=[1, 4] ord=[1, 0]	torch.int16#1:256x256,torch.int16#2:1024x1024,torch.int16#3:4096x4096,torch.int16#4:1024x65536,torch.int16#6:10000x256
+isin	local_quick_unique_flat_kernel	IT3IOQAUJD	0	order/reorder only (needs timing)			torch.int32#4:1024x65536
+isin	isin_by_comparation_kernel	IX77VBAJWR	0	layout/spt change (needs timing)	spt=[4, 1] tpw=[1, 32] wpc=[1, 4] ord=[0, 1]	spt=[1, 1] tpw=[1, 32] wpc=[1, 4] ord=[1, 0]	torch.int16#0:64x64,torch.int16#5:10000x1
+isin	global_quick_unique_flat_kernel	NTFHNXPZYY	0	order/reorder only (needs timing)			torch.int16#3:4096x4096
+isin	global_quick_unique_flat_kernel	QNQ6NQYQKY	0	order/reorder only (needs timing)			torch.int16#4:1024x65536
+isin	local_quick_unique_flat_kernel	TCLRKJDC6J	0	order/reorder only (needs timing)			torch.int16#3:4096x4096
+isin	global_quick_unique_flat_kernel	WLQTQEQI2M	0	order/reorder only (needs timing)			torch.int32#4:1024x65536
+isin	local_quick_unique_flat_kernel	WR3BT7NDIC	0	order/reorder only (needs timing)			torch.int32#3:4096x4096
+quantile	quantile_kernel	3JNGPMCVNK	0	order/reorder only (needs timing)			torch.float32#7:65535
+quantile	quantile_bitonic_kernel	6AROKTSNN6	0	order/reorder only (needs timing)			torch.float32#10:1024x64,torch.float32#11:1024x512,torch.float32#12:1024x4096
+quantile	fill_scalar_func_kernel_rank_1	BUZRNMYRLO	0	order/reorder only (needs timing)			torch.float32#0:1048576,torch.float32#2:4096x256,torch.float32#7:65535
+quantile	quantile_bitonic_kernel	C52AUTB3KO	0	order/reorder only (needs timing)			torch.float32#6:1024,torch.float32#8:1024x1
+quantile	fill_scalar_func_kernel_rank_1	CHJRNS67PW	0	order/reorder only (needs timing)			
+quantile	zeros_kernel	CJBTTWPAEQ	0	order/reorder only (needs timing)			torch.float32#0:1048576,torch.float32#2:4096x256,torch.float32#7:65535
+quantile	_copy_kernel_kernel_rank_2	DL2QKB535L	0	order/reorder only (needs timing)			torch.float32#12:1024x4096
+quantile	_copy_kernel_kernel_rank_2	FY55QOQ7VA	0	order/reorder only (needs timing)			torch.float32#10:1024x64
+quantile	quantile_kernel	HWZX2OSJMT	0	order/reorder only (needs timing)			torch.float32#0:1048576
+quantile	_copy_kernel_kernel_rank_3	JMOOMOX5HC	0	order/reorder only (needs timing)			torch.float32#13:64x64x1
+quantile	compute_global_hist_kernel	K6IWAOWFCN	0	layout/spt change (needs timing)	spt=[1, 1] tpw=[1, 32] wpc=[1, 4] ord=[1, 0]	spt=[1, 4] tpw=[1, 32] wpc=[1, 4] ord=[1, 0]	torch.float32#2:4096x256
+quantile	_copy_kernel_kernel_rank_2	KZMCQ2W7XZ	0	order/reorder only (needs timing)			torch.float32#11:1024x512
+quantile	sub_func_kernel_rank_1	LUWRPUTRBV	0	order/reorder only (needs timing)			torch.float32#2:4096x256
+quantile	_copy_kernel_kernel_rank_2	QRDTQABAPV	0	order/reorder only (needs timing)			torch.float32#9:1024x8
+quantile	compute_global_hist_kernel	UOKLUA7DQN	0	layout/spt change (needs timing)	spt=[1, 1] tpw=[1, 32] wpc=[1, 4] ord=[1, 0]	spt=[1, 4] tpw=[1, 32] wpc=[1, 4] ord=[1, 0]	torch.float32#0:1048576
+quantile	_copy_kernel_kernel_rank_2	VPCMWLCVQP	0	order/reorder only (needs timing)			torch.float32#1:64x64
+quantile	quantile_bitonic_kernel	XCY5GVEOCF	0	order/reorder only (needs timing)			torch.float32#9:1024x8
+quantile	compute_global_hist_kernel	XUUUE7JVGO	0	layout/spt change (needs timing)	spt=[1, 1] tpw=[1, 32] wpc=[1, 4] ord=[1, 0]	spt=[1, 4] tpw=[1, 32] wpc=[1, 4] ord=[1, 0]	torch.float32#7:65535
+quantile	_copy_kernel_kernel_rank_2	YTWPXQVZEO	0	order/reorder only (needs timing)			torch.float32#2:4096x256
+unique2	compute_global_hist_kernel	2PUU2LG4EU	0	layout/spt change (needs timing)	spt=[1, 1] tpw=[1, 32] wpc=[1, 4] ord=[1, 0]	spt=[1, 8] tpw=[1, 32] wpc=[1, 4] ord=[1, 0]	torch.int16#0:64x64,torch.int16#1:256x256,torch.int16#2:1024x1024,torch.int16#3:4096x4096,torch.int16#4:1024x65536,torch.int16#5:10000x1,torch.int16#6:10000x256,torch.int16#7:10000x65536
+unique2	global_cumsum_flat_kernel	4TR5HYUGXX	0	order/reorder only (needs timing)			torch.int16#3:4096x4096
+unique2	global_cumsum_flat_kernel	A3AYJHOTP4	0	order/reorder only (needs timing)			torch.int16#2:1024x1024
+unique2	global_cumsum_flat_kernel	BKKFNYBJWT	0	order/reorder only (needs timing)			torch.int32#2:1024x1024
+unique2	fill_scalar_func_kernel_rank_1	BUZRNMYRLO	0	order/reorder only (needs timing)			torch.int16#1:256x256,torch.int16#2:1024x1024,torch.int16#3:4096x4096,torch.int16#4:1024x65536,torch.int16#6:10000x256,torch.int16#7:10000x65536,torch.int32#1:256x256,torch.int32#2:1024x1024,torch.int32#3:4096x4096,torch.int32#4:1024x65536,torch.int32#6:10000x256,torch.int32#7:10000x65536
+unique2	local_ne_flat_kernel	CFPZMNTEST	0	order/reorder only (needs timing)			torch.int32#7:10000x65536
+unique2	fill_scalar_func_kernel_rank_1	CHJRNS67PW	0	order/reorder only (needs timing)			
+unique2	zeros_kernel	CJBTTWPAEQ	0	order/reorder only (needs timing)			torch.int16#0:64x64,torch.int16#1:256x256,torch.int16#2:1024x1024,torch.int16#3:4096x4096,torch.int16#4:1024x65536,torch.int16#5:10000x1,torch.int16#6:10000x256,torch.int16#7:10000x65536,torch.int32#0:64x64,torch.int32#1:256x256,torch.int32#2:1024x1024,torch.int32#3:4096x4096,torch.int32#4:1024x65536,torch.int32#5:10000x1,torch.int32#6:10000x256,torch.int32#7:10000x65536
+unique2	global_cumsum_flat_kernel	D7E5LQO2K3	0	order/reorder only (needs timing)			torch.int32#4:1024x65536
+unique2	local_ne_flat_kernel	EYM4RUXH5I	0	order/reorder only (needs timing)			torch.int32#2:1024x1024
+unique2	global_cumsum_flat_kernel	F4YVJET5ZO	0	order/reorder only (needs timing)			torch.int16#4:1024x65536
+unique2	local_ne_flat_kernel	HOQRHLSRDJ	0	order/reorder only (needs timing)			torch.int16#2:1024x1024
+unique2	local_ne_flat_kernel	ICGZUBDFJ5	0	order/reorder only (needs timing)			torch.int16#4:1024x65536
+unique2	global_cumsum_flat_kernel	KNJZ7KHV5Q	0	order/reorder only (needs timing)			torch.int16#6:10000x256
+unique2	local_ne_flat_kernel	MVGWW7QRZQ	0	order/reorder only (needs timing)			torch.int16#3:4096x4096
+unique2	local_ne_flat_kernel	N7DFWDN4MF	0	order/reorder only (needs timing)			torch.int32#3:4096x4096
+unique2	global_cumsum_flat_kernel	NWYP2KX2G2	0	order/reorder only (needs timing)			torch.int32#3:4096x4096
+unique2	local_ne_flat_kernel	PTTABF6DV5	0	order/reorder only (needs timing)			torch.int32#6:10000x256
+unique2	local_ne_flat_kernel	RYTTPQSCKQ	0	order/reorder only (needs timing)			torch.int16#7:10000x65536
+unique2	global_cumsum_flat_kernel	UDM3E2CLJF	0	order/reorder only (needs timing)			torch.int32#6:10000x256
+unique2	compute_global_hist_kernel	UL27ZPDFXT	0	layout/spt change (needs timing)	spt=[1, 1] tpw=[1, 32] wpc=[1, 4] ord=[1, 0]	spt=[1, 4] tpw=[1, 32] wpc=[1, 4] ord=[1, 0]	torch.int32#0:64x64,torch.int32#1:256x256,torch.int32#2:1024x1024,torch.int32#3:4096x4096,torch.int32#4:1024x65536,torch.int32#5:10000x1,torch.int32#6:10000x256,torch.int32#7:10000x65536
+unique2	global_cumsum_flat_kernel	UX2PZ7PXFS	0	order/reorder only (needs timing)			torch.int16#7:10000x65536
+unique2	simple_unique_flat_kernel	WACIL6OPKK	0	order/reorder only (needs timing)			torch.int32#0:64x64
+unique2	local_ne_flat_kernel	WL3EYSONX5	0	order/reorder only (needs timing)			torch.int32#4:1024x65536
+unique2	global_cumsum_flat_kernel	XJQHDNDINZ	0	order/reorder only (needs timing)			torch.int32#7:10000x65536
+unique2	local_ne_flat_kernel	YOHXHNVSUR	0	order/reorder only (needs timing)			torch.int16#6:10000x256
+unique2	simple_unique_flat_kernel	YXKQFAYSI3	0	order/reorder only (needs timing)			torch.int16#0:64x64
+upsample_bicubic2d_backward	_upsample_bicubic2d_backward_gather	2BI5JD6YZI	-1	fewer converts (likely win)	spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[0, 1] | spt=[1] tpw=[32] wpc=[4] ord=[0]	spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[1, 0]	torch.float32#15:input15
+upsample_bicubic2d_backward	_upsample_bicubic2d_backward_gather	3JR6CRCSWU	-1	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float16#23:input23
+upsample_bicubic2d_backward	_upsample_bicubic2d_backward_gather	7DGBGKUE2Q	-1	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float32#22:input22
+upsample_bicubic2d_backward	_upsample_bicubic2d_backward_gather	7NOW2BQKTG	-1	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float32#23:input23
+upsample_bicubic2d_backward	_upsample_bicubic2d_backward_gather	G3L3VQWMTW	-1	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.bfloat16#14:input14
+upsample_bicubic2d_backward	_upsample_bicubic2d_backward_gather	MBLPNW6NDV	-1	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.bfloat16#23:input23
+upsample_bicubic2d_backward	_upsample_bicubic2d_backward_gather	MXK7PX7RZU	-1	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float16#15:input15
+upsample_bicubic2d_backward	_upsample_bicubic2d_backward_gather	U23ZHOMOAV	-1	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.bfloat16#15:input15
+upsample_bicubic2d_backward	_upsample_bicubic2d_backward_gather	UIDZERYJEE	-1	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float16#22:input22
+upsample_bicubic2d_backward	_upsample_bicubic2d_backward_gather	VEMGV4FQ7N	-1	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float16#14:input14
+upsample_bicubic2d_backward	_upsample_bicubic2d_backward_gather	VH642GMATG	-1	fewer converts (likely win)	spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.bfloat16#22:input22
+upsample_bicubic2d_backward	_upsample_bicubic2d_backward_gather	YIT7GVSVPN	-5	fewer converts (likely win)	spt=[1, 1] tpw=[32, 1] wpc=[4, 1] ord=[0, 1] | spt=[1] tpw=[32] wpc=[4] ord=[0]		torch.float32#14:input14
