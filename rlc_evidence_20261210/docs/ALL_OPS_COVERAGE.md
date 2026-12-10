@@ -59,3 +59,57 @@ python3 repro/scan_all_ops.py --timeout 600 --jobs 8
 2. 对这些 op 跑全变体 `ir_gate`（或按 benchmark 行抽样）；
 3. Tier0 结束后做正确 record 计时；
 4. 只有实测确认的回退才改代码。
+
+## 最终结果（742/742 完成）
+
+```text
+ops            742
+status         ok 742（无 timeout/fail）
+changed ops    653
+conv_lt0 ops   177
+conv_gt0 ops    34
+affected rows  2658（按行去重前求和）
+```
+
+### 34 个正增量 op
+
+```text
++2  slow_conv2d_backward
++2  index_put__acc_true / index_put_impl_acc_true / index_put_acc_true
++2  index_put__acc_false / index_put_impl_acc_false / index_put_acc_false
++1  flash_mla (main/vllm)
++1  perf_fused_recurrent_gated_delta_rule
++1  sparse_semi_structured_addmm
++1  weight_int4pack_mm
++1  qwen4_qsa_mqa_paged_dot_vs_vendor
++1  smm
++1  topk_w8a16_fp8
++1  flash_attn_varlen_opt_func
++1  convolution_overrideable
++1  slow_conv_transpose2d
++1  perf_adaptive_avg_pool2d / _out
++1  masked_scatter_backward
++1  slow_conv_dilated2d / _out
++1  combinations
++1  cudnn_convolution
++1  masked_select
++1  coalesce
++1  nonzero_numpy
++1  thnn_conv2d
++1  topk
++1  convolution
++1  linalg_lstsq
++1  convolution_backward / _out
+```
+
+前 14 个已在 `TIMING_PLAN.md` 按 convert 张量尺寸分类；其余 20 个属于
+Phase 2，需要同样的“小索引 vs 大张量”判定后再排计时优先级。
+
+### 覆盖结论
+
+- **653/742 个 op 在 RLC on/off 下有布局变化**：RLC 的影响面很广，不能只
+  看几个 severe 样本。
+- **177 个 op 的 convert 减少**，34 个增加；大多数变化是 order/layout。
+- 由于 Phase 1 每个 kernel 只取 1 个代表变体，以上是**下界**；`changed=0`
+  不代表所有变体都不变。
+- 34 个正增量里，已确认 14 个多为小索引 convert；剩余 20 个需要 Phase 2。
