@@ -17,6 +17,8 @@
     full_1201 回退汇总。
   - `backup_20261210/tier0_p2_partial/`
     6 轮 Tier0 运行中的快照（未完成）。
+- `session/`
+  脱敏后的本 session 导出（transcript + JSONL + RESUME），用于另一台机器继续。
 - `docs/`
   11 篇逐改动讲解（现象/分析/验证/改动/结果 + 进一步优化空间），
   与证据包内 `explain_zh/` 相同。

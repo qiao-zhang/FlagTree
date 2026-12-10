@@ -1,0 +1,92 @@
+# 继续工作所需的上下文（RESUME）
+
+## 目标
+
+在 PPU 平台上修复 RLC 增强（`FLAGTREE_RLC_ENHANCE=1`）的共性回退，
+同时不破坏 Tier0/Tier1 关键算子；RLC 保持**默认关闭**，直到完整验证通过。
+
+## 已完成
+
+### 代码
+
+- 仓库：`https://github.com/qiao-zhang/FlagTree.git`
+- 分支：`rlc_enhance_ppu_v2`
+- 提交：`9b1cb348f78e1ffceda5f70f06e40930efec24c8`
+- 文件：`third_party/ppu/spec_cpp/lib/Dialect/TritonGPU/Transforms/RemoveLayoutConversions.cpp`
+- 补丁：证据包内 `implementation/P0_P2.patch`
+
+包含：
+
+- P0：scatter/decoalesce/load guard 无条件化、128-bit 早退修正、AxisInfo
+  构建条件、store/dup-load 解耦、atomic 并行度 guard；
+- P1：reduce 轴线程化（`threadsPerWarp[axis] >= 16`），修复 sort hist；
+- P2：duplicable-load remat 限定到 MMA 函数，修复 any_dims。
+
+### 真实复跑（正确 record，1 轮，undecided）
+
+| 算子 | 修复前 | 修复后 |
+| --- | ---: | ---: |
+| `perf_sort` 64/256/1024 | ~-96.6% | +4.06% / +11.81% / +11.83% |
+| `linalg_qr` reduced/complete/r | ~-50% | +9.48% / +9.42% / +8.07% |
+| `any_dims` [100,256,100] | -68.6% | **+0.05%** |
+
+pass fixtures 8/8，`repro/test_evidence.py` 5/5，PPU build EXIT:0。
+
+### 离线全 op 扫描
+
+- 742 个 op（main 680 + vllm 62），每个 kernel 取 1 个代表变体；
+- 653 个 op 有布局变化，177 个 convert 减少，34 个 convert 增加；
+- 结果：`verification/offline_ir_gate_scan/all_ops_coverage.tsv`；
+- 34 个正增量中，14 个已按张量尺寸分类：
+  - 小索引 convert（低风险）：flash_mla、flash_attn_varlen、
+    convolution_overrideable、adaptive_pool、slow_conv2d_backward、
+    topk_w8a16、smm、qwen4；
+  - 含大/中张量（重点计时）：sparse_semi_structured_addmm、
+    weight_int4pack_mm、slow_conv_transpose2d、
+    perf_fused_recurrent_gated_delta_rule。
+
+## 未完成
+
+- 完整 6 轮 Tier0（`--op-timeout 7200`）仍在后台跑；上次检查 86/282。
+  在它结束前**不要重新安装/覆盖当前 `triton` 包**，否则后续 A/B 子进程会
+  用混合二进制，验收作废。
+- Tier0 结束后，按 `docs/TIMING_PLAN.md` 做正确 record 计时。
+
+## 下一步（按优先级）
+
+1. 完成 6 轮 Tier0；
+2. 计时 P0：`convolution_backward` 的 12 个正增量（20 个 float64 行）；
+3. 计时 P1：`nonzero_numpy`、`sparse_semi_structured_mm`、`flash_mla`；
+4. 计时 P2：`argsort`、`linalg_qr_out`、`lu_solve`、`linalg_lu_solve`；
+5. 只有实测确认的回退才改代码；convert 数量只用于筛选，不是性能结论。
+
+## 关键约束
+
+- **convert_layout 数量 ≠ 性能**：变少可能更慢，变多可能更快；必须实测。
+- RLC 默认关闭；`FLAGTREE_BACKEND=ppu` 才能构建 PPU 包。
+- 当前环境有两个 GitHub PAT 曾出现在对话里，已从 session 导出中脱敏；
+  请在新机器上**撤销/轮换**。
+
+## 另一台机器如何继续
+
+```bash
+git clone https://github.com/qiao-zhang/FlagTree.git
+cd FlagTree
+git fetch origin rlc_enhance_ppu_v2 rlc_evidence_20261210
+git worktree add /tmp/rlc_code origin/rlc_enhance_ppu_v2
+git worktree add /tmp/rlc_backup origin/rlc_evidence_20261210
+```
+
+然后阅读：
+
+```text
+/tmp/rlc_backup/rlc_evidence_20261210/BACKUP_README.md
+/tmp/rlc_backup/rlc_evidence_20261210/docs/TIMING_PLAN.md
+/tmp/rlc_backup/rlc_evidence_20261210/docs/ALL_OPS_COVERAGE.md
+/tmp/rlc_backup/rlc_evidence_20261210/session/transcript.md   # 本 session 的可读记录
+```
+
+`session/transcript.md` 是脱敏后的可读 transcript；原始 JSONL
+（`session.jsonl`，含 reasoning/tool 输出）未推送到公开仓库，
+只保留在本机备份包内。如确需导入另一台 OpenCode，请先确认目标 DB schema
+一致，并自行迁移，不要直接覆盖 `opencode.db`。
