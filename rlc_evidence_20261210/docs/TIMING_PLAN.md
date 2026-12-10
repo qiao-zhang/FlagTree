@@ -77,6 +77,32 @@ python3 ab_run.py --record runs/ppu/all_1104/base/main/unique2 \
 
 convert 已经减少/布局简化，测 1~3 轮确认没有副作用即可。
 
+## 第二批扩展扫描（8 个 severe op）
+
+在第一批 7 个算子之外，又扫了 sort/linalg/sparse 家族的 8 个 op：
+
+| op | changed | convert 变化 | 性质 | 受影响行 |
+| --- | ---: | --- | --- | ---: |
+| linalg_qr_out | 235 | 209×(-1), 2×(-3), 4×(-4), 20×0 | 与 QR 同族，减少 convert | 100 |
+| linalg_lu_solve | 31 | 12×(-2), 19×0 | 减少 convert | 16 |
+| lu_solve | 18 | 7×(-2), 2×(-1), 9×0 | 减少 convert | 10 |
+| sparse_semi_structured_linear | 6 | 3×(-1), 3×0 | 减少 convert | 9 |
+| isin_scalar_tensor | 15 | 2×(-1), 13×0 | 减少 convert | 14 |
+| argsort | 248 | 248×0 | 纯布局/order 变化 | 64 |
+| nonzero_numpy | 25 | 19×0, **6×(+1)** | 64x64，主链 `spt 8→1` + 8KB convert | 48 |
+| sparse_semi_structured_mm | 3 | 2×0, **1×(+1)** | float32 版 rank-changing 布局 | 12 |
+
+判断：
+
+- `linalg_qr_out`/`linalg_lu_solve`/`lu_solve`/`sparse_linear`/`isin_scalar`
+  都是 convert 减少，**大概率是收益**，计时确认即可；
+- `argsort` 是 248 个纯 order 变化，属于 sort 家族，需重点计时；
+- `nonzero_numpy` 的 +1 是 `nonzero_single_kernel` 64x64：主链从 `spt=8`
+  变 `spt=1`，`vals` 8KB bf16 convert；可能是 scatter 输出需要的窄布局，
+  也可能是向量化损失，**必须实测**；
+- `sparse_mm` 的 +1 是 float32 版把 2D 布局变成 3D `[1,1,8]`，可能是有意
+  的 rank 适配，也可能是回退，**必须实测**。
+
 ## 判定与记录
 
 每个 op 记录：
