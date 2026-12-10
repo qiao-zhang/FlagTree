@@ -1,0 +1,41 @@
+# mm small-component store guard（候选，未编译）
+
+## 背景
+
+mm 的 store value convert 是 **small-component solving** 删的：
+
+```text
+all      conv=0  store #blocked
+no_bwd   conv=0  store #blocked
+no_store conv=0  store #blocked
+no_small conv=1  store #blocked1
+```
+
+因此 `677e07f6a` 的 backward-remat guard 不覆盖 mm。
+
+## 候选改动
+
+`commitIfProfitable` 增加 `proposalHitsOneShotMatmulStore`：
+
+- proposal 值（或它经 convert 后的 store）是 one-shot、非 loop 的 store；
+- store ptr 的 memory-order 维有 >1 线程（warp coalesced）；
+- store value 的 producer cone 在 4 跳内到达 `tt.dot`；
+- proposal 的 target encoding 与当前 store value/ptr 不同 → 拒绝 proposal。
+
+目的：保留 matmul epilogue 的 blocked→blocked convert，避免 small-component
+复制 store 地址链后被 CSE 合并成差布局。
+
+## 状态
+
+- patch：`implementation/mm_guard_candidate.patch`；
+- **未编译、未安装、未测试**；
+- 当前完整 Tier0（bmm guard build）仍在跑，为避免污染 A/B，未重装。
+
+## Tier0 结束后的验证顺序
+
+1. 构建/安装候选；
+2. `verify_pass.py` 8/8、`repro/test_evidence.py` 5/5；
+3. mm 慢行 6 轮 A/B；
+4. sort/QR/any_dims 6 轮；
+5. router_gemm/indexer 6 轮；
+6. 若 mm 改善且正向不丢，提交；否则回退候选。
