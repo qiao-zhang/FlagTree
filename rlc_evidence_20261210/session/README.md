@@ -10,6 +10,7 @@
 - `session.jsonl.gz`：完整 session 行（session/message/part，含 reasoning），
   已脱敏，gzip 压缩。
 - `RESUME.md`：当前目标、已完成、未完成、下一步、关键约束。
+- `BOOTSTRAP_PROMPT.md`：给新机器 agent 的自包含启动 prompt（推荐作为首条消息）。
 - `MANIFEST.sha256`：本目录文件校验。
 
 ## 脱敏
