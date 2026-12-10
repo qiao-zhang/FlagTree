@@ -1,0 +1,226 @@
+# 最终完整 6 轮 Tier0（bmm + mm guard build）
+
+build: `bd1fd75bb`（bmm `677e07f6a` + mm small-component guard）
+
+rows 1992
+
+```text
+{'slower': 89, 'faster': 791, 'same': 749, 'undecided': 363}
+```
+
+## slower（按 gap 从小到大）
+
+-  -24.41%  main:bmm@bmm  torch.float32  row=8
+-  -14.89%  main:swiglu@swiglu  torch.bfloat16  row=4
+-  -14.87%  vllm:swiglu@swiglu  torch.bfloat16  row=4
+-  -13.33%  vllm:swiglu@swiglu  torch.bfloat16  row=9
+-  -13.04%  main:swiglu@swiglu  torch.bfloat16  row=9
+-  -11.73%  main:swiglu@swiglu  torch.float16  row=4
+-  -11.47%  vllm:swiglu@swiglu  torch.float16  row=4
+-  -10.43%  main:swiglu@swiglu  torch.float32  row=9
+-  -10.43%  vllm:swiglu@swiglu  torch.float32  row=9
+-  -10.39%  main:swiglu@swiglu  torch.float32  row=4
+-  -10.25%  vllm:swiglu@swiglu  torch.float32  row=4
+-  -10.11%  main:swiglu@swiglu  torch.float16  row=9
+-  -10.10%  vllm:swiglu@swiglu  torch.float16  row=9
+-   -7.78%  main:mul@mul  torch.bfloat16  row=8
+-   -6.86%  main:mul@mul  torch.float16  row=8
+-   -6.04%  vllm:grouped_topk_no_renorm@grouped_topk  torch.bfloat16  row=8
+-   -5.29%  vllm:swiglu@swiglu  torch.bfloat16  row=8
+-   -4.80%  main:add_rms_norm@add_rms_norm  torch.bfloat16  row=0
+-   -4.78%  main:baddbmm@baddbmm  torch.float32  row=89
+-   -4.60%  vllm:add_rms_norm@add_rms_norm  torch.bfloat16  row=0
+-   -4.23%  main:swiglu@swiglu  torch.bfloat16  row=8
+-   -3.52%  main:moe_sum@moe_sum  torch.float32  row=7
+-   -3.06%  main:mm@mm  torch.bfloat16  row=8
+-   -2.52%  vllm:swiglu@swiglu  torch.float16  row=8
+-   -2.50%  main:mm@mm  torch.float32  row=3
+-   -2.45%  vllm:flash_mla@flash_mla  torch.bfloat16  row=3
+-   -2.31%  vllm:flash_mla@flash_mla  torch.bfloat16  row=2
+-   -2.28%  main:bmm@bmm  torch.float32  row=23
+-   -2.26%  vllm:flash_mla@flash_mla  torch.bfloat16  row=4
+-   -2.24%  main:bmm@bmm  torch.float32  row=37
+-   -2.23%  main:bmm@bmm  torch.float32  row=65
+-   -2.20%  main:swiglu@swiglu  torch.float16  row=8
+-   -2.06%  main:swiglu@swiglu  torch.float32  row=8
+-   -2.05%  vllm:swiglu@swiglu  torch.float32  row=8
+-   -2.01%  main:moe_sum@moe_sum  torch.float16  row=7
+-   -1.77%  vllm:flash_mla@flash_mla  torch.bfloat16  row=1
+-   -1.64%  main:fused_add_rms_norm@fused_add_rms_norm  torch.float16  row=8
+-   -1.60%  main:bmm@bmm  torch.bfloat16  row=95
+-   -1.59%  main:bmm@bmm  torch.float16  row=95
+-   -1.49%  main:bmm@bmm  torch.float32  row=51
+-   -1.47%  vllm:flash_mla@flash_mla  torch.bfloat16  row=0
+-   -1.34%  main:mm@mm  torch.float32  row=106
+-   -1.18%  main:mm@mm  torch.float32  row=119
+-   -1.17%  main:mm@mm  torch.float32  row=1
+-   -1.14%  main:mm@mm  torch.float32  row=111
+-   -1.11%  main:mm@mm  torch.float32  row=98
+-   -1.11%  main:mm@mm  torch.float32  row=4
+-   -1.11%  main:mm@mm  torch.float32  row=107
+-   -1.04%  main:mm@mm  torch.bfloat16  row=22
+-   -1.03%  main:baddbmm@baddbmm  torch.bfloat16  row=12
+-   -1.02%  main:mul@mul  torch.float16  row=0
+-   -1.00%  main:mm@mm  torch.float32  row=101
+-   -0.94%  main:baddbmm@baddbmm  torch.bfloat16  row=91
+-   -0.92%  main:mm@mm  torch.float32  row=0
+-   -0.88%  main:mm@mm  torch.float32  row=114
+-   -0.88%  main:mm@mm  torch.float32  row=96
+-   -0.87%  main:mul@mul  torch.float16  row=9
+-   -0.86%  main:mm@mm  torch.float32  row=120
+-   -0.84%  main:mm@mm  torch.float32  row=82
+-   -0.83%  main:mm@mm  torch.float32  row=84
+-   -0.83%  main:mm@mm  torch.float32  row=104
+-   -0.82%  main:mm@mm  torch.float32  row=95
+-   -0.81%  main:mm@mm  torch.float32  row=88
+-   -0.78%  main:mul@mul  torch.float32  row=8
+-   -0.78%  main:mul@mul  torch.bfloat16  row=9
+-   -0.74%  main:mm@mm  torch.float32  row=103
+-   -0.69%  main:mm@mm  torch.float32  row=115
+-   -0.69%  main:mm@mm  torch.float32  row=102
+-   -0.68%  main:mm@mm  torch.float32  row=99
+-   -0.64%  main:mm@mm  torch.float32  row=118
+-   -0.64%  main:mm@mm  torch.float32  row=97
+-   -0.60%  main:mm@mm  torch.float32  row=94
+-   -0.60%  main:mm@mm  torch.float32  row=109
+-   -0.59%  main:fused_add_rms_norm@fused_add_rms_norm  torch.float32  row=8
+-   -0.57%  main:mm@mm  torch.float32  row=8
+-   -0.57%  main:mul@mul  torch.bfloat16  row=0
+-   -0.56%  main:mul@mul  torch.float16  row=14
+-   -0.55%  main:baddbmm@baddbmm  torch.bfloat16  row=6
+-   -0.55%  main:mul@mul  torch.bfloat16  row=14
+-   -0.54%  main:mm@mm  torch.float32  row=113
+-   -0.53%  main:mm@mm  torch.float32  row=33
+-   -0.53%  main:mm@mm  torch.float32  row=47
+-   -0.53%  main:baddbmm@baddbmm  torch.bfloat16  row=42
+-   -0.53%  main:mm@mm  torch.float32  row=61
+-   -0.53%  main:mm@mm  torch.float32  row=45
+-   -0.53%  main:baddbmm@baddbmm  torch.bfloat16  row=56
+-   -0.52%  main:mm@mm  torch.float32  row=75
+-   -0.52%  main:mm@mm  torch.float32  row=112
+-   -0.51%  main:baddbmm@baddbmm  torch.float16  row=100
+
+slower 行数：89；P2 slower 行数：44
+
+## 相对 P2 的变化
+
+### 已消失的 P2 slower（35）
+- main:bmm@bmm torch.float32 row=105
+- main:bmm@bmm torch.float32 row=79
+- main:bmm@bmm torch.float32 row=84
+- main:bmm@bmm torch.float32 row=91
+- main:bmm@bmm torch.float32 row=92
+- main:conv2d@conv2d torch.bfloat16 row=0
+- main:conv2d@conv2d torch.bfloat16 row=1
+- main:conv2d@conv2d torch.float16 row=0
+- main:mm@mm torch.bfloat16 row=11
+- main:mm@mm torch.bfloat16 row=60
+- main:mm@mm torch.float32 row=10
+- main:mm@mm torch.float32 row=108
+- main:mm@mm torch.float32 row=11
+- main:mm@mm torch.float32 row=117
+- main:mm@mm torch.float32 row=14
+- main:mm@mm torch.float32 row=15
+- main:mm@mm torch.float32 row=17
+- main:mm@mm torch.float32 row=19
+- main:mm@mm torch.float32 row=2
+- main:mm@mm torch.float32 row=20
+- main:mm@mm torch.float32 row=22
+- main:mm@mm torch.float32 row=30
+- main:mm@mm torch.float32 row=44
+- main:mm@mm torch.float32 row=58
+- main:mm@mm torch.float32 row=72
+- main:mm@mm torch.float32 row=80
+- main:mm@mm torch.float32 row=83
+- main:mm@mm torch.float32 row=85
+- main:mm@mm torch.float32 row=87
+- main:mm@mm torch.float32 row=89
+- main:mm@mm torch.float32 row=90
+- main:topk@topk torch.bfloat16 row=13
+- main:topk@topk torch.float16 row=13
+- main:topk@topk torch.float32 row=13
+- vllm:chunk_gdn2@FLA/test_chunk_gdn2 torch.float16 row=11
+
+### 新增 slower（80）
+- main:add_rms_norm@add_rms_norm torch.bfloat16 row=0
+- main:baddbmm@baddbmm torch.bfloat16 row=12
+- main:baddbmm@baddbmm torch.bfloat16 row=42
+- main:baddbmm@baddbmm torch.bfloat16 row=56
+- main:baddbmm@baddbmm torch.bfloat16 row=6
+- main:baddbmm@baddbmm torch.bfloat16 row=91
+- main:baddbmm@baddbmm torch.float16 row=100
+- main:baddbmm@baddbmm torch.float32 row=89
+- main:bmm@bmm torch.bfloat16 row=95
+- main:bmm@bmm torch.float16 row=95
+- main:bmm@bmm torch.float32 row=23
+- main:bmm@bmm torch.float32 row=37
+- main:bmm@bmm torch.float32 row=51
+- main:bmm@bmm torch.float32 row=65
+- main:bmm@bmm torch.float32 row=8
+- main:fused_add_rms_norm@fused_add_rms_norm torch.float16 row=8
+- main:fused_add_rms_norm@fused_add_rms_norm torch.float32 row=8
+- main:mm@mm torch.bfloat16 row=22
+- main:mm@mm torch.bfloat16 row=8
+- main:mm@mm torch.float32 row=0
+- main:mm@mm torch.float32 row=1
+- main:mm@mm torch.float32 row=101
+- main:mm@mm torch.float32 row=102
+- main:mm@mm torch.float32 row=103
+- main:mm@mm torch.float32 row=104
+- main:mm@mm torch.float32 row=106
+- main:mm@mm torch.float32 row=107
+- main:mm@mm torch.float32 row=109
+- main:mm@mm torch.float32 row=111
+- main:mm@mm torch.float32 row=114
+- main:mm@mm torch.float32 row=119
+- main:mm@mm torch.float32 row=120
+- main:mm@mm torch.float32 row=3
+- main:mm@mm torch.float32 row=33
+- main:mm@mm torch.float32 row=4
+- main:mm@mm torch.float32 row=45
+- main:mm@mm torch.float32 row=47
+- main:mm@mm torch.float32 row=61
+- main:mm@mm torch.float32 row=75
+- main:mm@mm torch.float32 row=8
+- main:mm@mm torch.float32 row=82
+- main:mm@mm torch.float32 row=84
+- main:mm@mm torch.float32 row=88
+- main:mm@mm torch.float32 row=94
+- main:mm@mm torch.float32 row=95
+- main:mm@mm torch.float32 row=96
+- main:mm@mm torch.float32 row=97
+- main:mm@mm torch.float32 row=98
+- main:mm@mm torch.float32 row=99
+- main:moe_sum@moe_sum torch.float16 row=7
+- main:moe_sum@moe_sum torch.float32 row=7
+- main:mul@mul torch.bfloat16 row=0
+- main:mul@mul torch.bfloat16 row=14
+- main:mul@mul torch.bfloat16 row=8
+- main:mul@mul torch.bfloat16 row=9
+- main:mul@mul torch.float16 row=0
+- main:mul@mul torch.float16 row=14
+- main:mul@mul torch.float16 row=8
+- main:mul@mul torch.float16 row=9
+- main:mul@mul torch.float32 row=8
+- main:swiglu@swiglu torch.bfloat16 row=4
+- main:swiglu@swiglu torch.bfloat16 row=8
+- main:swiglu@swiglu torch.bfloat16 row=9
+- main:swiglu@swiglu torch.float16 row=4
+- main:swiglu@swiglu torch.float16 row=8
+- main:swiglu@swiglu torch.float16 row=9
+- main:swiglu@swiglu torch.float32 row=4
+- main:swiglu@swiglu torch.float32 row=8
+- main:swiglu@swiglu torch.float32 row=9
+- vllm:add_rms_norm@add_rms_norm torch.bfloat16 row=0
+- vllm:grouped_topk_no_renorm@grouped_topk torch.bfloat16 row=8
+- vllm:swiglu@swiglu torch.bfloat16 row=4
+- vllm:swiglu@swiglu torch.bfloat16 row=8
+- vllm:swiglu@swiglu torch.bfloat16 row=9
+- vllm:swiglu@swiglu torch.float16 row=4
+- vllm:swiglu@swiglu torch.float16 row=8
+- vllm:swiglu@swiglu torch.float16 row=9
+- vllm:swiglu@swiglu torch.float32 row=4
+- vllm:swiglu@swiglu torch.float32 row=8
+- vllm:swiglu@swiglu torch.float32 row=9
+
+原始文件：`verification/tier0_final/`。
