@@ -27,7 +27,7 @@
 
 ```text
 sha256(zl_bench_backup_20261210.tar.gz) =
-97f6c0b265b14ca9921ff484c631961d57c1880d2a452782a444fef8446eb8cd
+45e56de9e1e7630782bd80b3e39ef01cba4adc2f89ab4b352f1dff7b32f37552
 ```
 
 ## 使用
