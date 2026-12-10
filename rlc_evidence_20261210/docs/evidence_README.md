@@ -38,10 +38,12 @@
 - 6 轮补测 sort/QR/any_dims：`verification/tier0_6r.md`
 - 6 轮确认回退的定位：`verification/tier0_regressions.md`（bmm/conv2d/topk/flash_mla/mm）
 - 剩余限制与停止理由：`verification/remaining_limitations.md`
-- bmm store-convert guard：`verification/bmm_guard.md`（commit 677e07f6a，5 行中 4 行改善）
-- mm store-convert guard：`verification/mm_guard_result.md`（commit bd1fd75bb，
-  mm 慢行 14 faster/0 slower；正向 sort/QR/any_dims/router/indexer 保留）
-- **最终合并 build 6 轮 Tier0：`verification/tier0_final.md`**、`verification/tier0_final/`
+- **严重 bug：bmm guard 污染 RLC-off 基线**：`verification/baseline_gate_bug.md`
+  （moe_sum 49x 慢；commit 478fde9ad 修复）
+- bmm store-convert guard：`verification/bmm_guard.md`（gated 后 10 行 same，消除 P2 5/5 slower）
+- mm store-convert guard：`verification/mm_guard_result.md`（gated 后 20 行 same，消除 P2 27 行 slower）
+- **gated build 6 轮 Tier0：`verification/tier0_gated.md`**、`verification/tier0_gated/`
+- bug build 的作废 Tier0：`verification/tier0_final.md`（仅作证据）
 - 最终 build 离线重编译全部 IR fixture：`verification/offline_recompile_final.md`
 - 全变体 RLC on/off IR 扫描：`verification/offline_ir_gate_scan.md`（conv 12 个正增量变体）
 - Tier0 后的计时计划：`verification/TIMING_PLAN.md`、`verification/offline_ir_gate_scan/all_ops_timing_candidates.tsv`

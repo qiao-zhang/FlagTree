@@ -1,6 +1,6 @@
-> **注意（2026-12-10）**：本文件中的 A/B 数字是在含 `baseline_gate_bug`
-> 的 build 上测的（bmm guard 未按开关生效，RLC-off 基线被污染）。
-> 结论需在 gated build 上复测，详见 `verification/baseline_gate_bug.md`。
+> **注意（2026-12-10）**：下列 “faster 14/0” 是在含 `baseline_gate_bug`
+> 的 build 上测的，A 侧被拖慢，收益虚高。gated build（`478fde9ad`）复测见文末：
+> **20 行全部 same**；guard 的真实作用是“消除 P2 的 slower”，不是加速。
 
 # mm small-component store guard（已提交）
 
@@ -37,3 +37,14 @@ pass fixtures 8/8，`repro/test_evidence.py` 5/5。
 - mm guard 是净收益：目标慢行 0 slower，正向全部保留；
 - 与 bmm guard（`677e07f6a`）一起构成“删 store convert + 复制地址链”的共性修复；
 - 最终完整 6 轮 Tier0 需在 bmm+mm 合并 build 上重跑（已启动）。
+
+## gated build 复测（`478fde9ad`，6 轮）
+
+```text
+mm 慢行 20 行: faster 0, slower 0, same 20
+bmm 5 shape × 2 dtype: faster 0, slower 0, same 10
+```
+
+即：guard 生效后 RLC-on 与 RLC-off **持平**；对比 P2（无 guard）的
+mm 27 行 slower / bmm 5 行 slower，收益是“消除回退”。此前 +8.8% 的
+faster 来自被污染的 A 侧，不再引用。

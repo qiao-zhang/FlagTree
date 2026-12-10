@@ -3,18 +3,22 @@
 对比口径：同一 build、同一 shape，`FLAGTREE_RLC_ENHANCE=0`（off）vs `=1`（on），
 每行 6 轮 median。倍数 = off/on，>1 表示 on 更快。
 
-## 汇总表
+## 汇总表（gated build `478fde9ad`，6 轮）
 
 | 优化类别 | 应用芯片 | 应用算子 | 性能提升 |
 | --- | --- | --- | --- |
-| RLC增强 | PPU | mm | 1.01x-1.09x |
-| RLC增强 | PPU | addmm | 1.00x-1.06x |
-| RLC增强 | PPU | bmm | 1.01x-1.05x |
 | RLC增强 | PPU | perf_router_gemm | 1.01x-1.43x |
-| RLC增强 | PPU | indexer_k_quant_and_cache | 1.03x-1.19x |
-| RLC增强 | PPU | perf_sort | 1.05x-1.13x |
-| RLC增强 | PPU | linalg_qr | 1.09x-1.10x |
-| RLC增强 | PPU | any_dims | 3.2x（0.31x→1.00x，回退修复） |
+| RLC增强 | PPU | perf_sort | 1.04x-1.12x |
+| RLC增强 | PPU | linalg_qr | 1.08x-1.09x |
+| RLC增强 | PPU | indexer_k_quant_and_cache | 1.01x-1.06x |
+| RLC增强 | PPU | addmm | 1.00x-1.06x（P2 Tier0，2 行） |
+| RLC增强 | PPU | mm | 1.00x（消除 P2 的 27 行 slower） |
+| RLC增强 | PPU | bmm | 1.00x（消除 P2 的 5/5 slower） |
+| RLC增强 | PPU | any_dims | 1.00x（修复 -68.6% 回退） |
+
+> 2026-12-10 更正：此前 mm 1.01-1.09x、bmm 1.01-1.05x、indexer 1.03-1.19x
+> 是在含 `baseline_gate_bug` 的 build 上测的（A 侧被拖慢），已作废；
+> gated 复测见 `verification/baseline_gate_bug.md`。
 
 ## 扩展候选（全量扫描，待当前 build 复核）
 

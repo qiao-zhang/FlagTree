@@ -22,26 +22,26 @@
 - P1：reduce 轴线程化（`threadsPerWarp[axis] >= 16`），修复 sort hist；
 - P2：duplicable-load remat 限定到 MMA 函数，修复 any_dims。
 
-### store-convert guards（最新提交 `bd1fd75bb`）
+### store-convert guards（最新提交 `478fde9ad`）
 
-- bmm guard `677e07f6a`：bmm 从 5/5 slower 改善到 3 faster/1 same/1 slower；
-- mm guard `bd1fd75bb`：`commitIfProfitable` 中新增
-  `proposalHitsOneShotMatmulStore`，拒绝改变 one-shot、warp-coalesced、
-  producer cone 到达 `tt.dot` 的 store 的 value/ptr encoding；
-- mm 慢行 6 轮（20 行）：**14 faster / 0 slower / 2 same / 4 undecided，
-  最高 +8.8%**；
-- 同 build 正向对照 6 轮：sort +4.81%~+12.86%、QR +8.90%~+9.76%、
-  any_dims same、router_gemm 7 faster/0 slower（+42.7%）、indexer 21/21
-  faster（+19.1%）；
-- 证据：`docs/mm_guard_result.md`、`verification/mm_guard_result/`；
-- pass fixtures 8/8、`repro/test_evidence.py` 5/5。
+- bmm guard `677e07f6a`；mm guard `bd1fd75bb`
+  （`commitIfProfitable` 的 `proposalHitsOneShotMatmulStore`）。
+- **`478fde9ad` 修复严重 bug**：bmm guard 未按 `enable-rlc-enhance` 生效，
+  连 RLC-off 基线也改了，导致 `moe_sum 10000x1x65536` A 61.7ms vs 1.25ms。
+  现在 guard 只在 `enableStoreLayoutRemat || enableDuplicableLoadRemat` 时生效。
+- gated 复测（6 轮，A 已恢复）：
+  - mm 慢行 20 行 **全部 same**（此前 14 faster 是 A 污染，作废）；
+  - bmm 5 shape×2 dtype **全部 same**（P2 的 5/5 slower 被消除）；
+  - sort +4.03%~+11.84%、QR +8.32%~+9.45%、any_dims same；
+  - router_gemm 7 faster/0 slower（最高 +42.7%）；
+  - indexer 11 faster/9 same，最高 +6.0%（此前 21/21、+19.1% 作废）。
+- 证据：`docs/baseline_gate_bug.md`、`docs/optimization_summary_table.md`。
 
-最终完整 6 轮 Tier0 正在合并 build（bmm+mm）上运行：
-`/tmp/opencode/tier0_final`（A/B = RLC off/on，47 ops，282 items），
-自动收尾 watcher：`/tmp/opencode/finish_tier0_final.sh`，结束后会写
-`verification/tier0_final.md`、重打备份包并推送备份分支。
-结果未出前 **不要重装/覆盖当前 `triton`**（当前安装 = `bd1fd75bb` build，
-`libtriton.so` sha256 `f3229559...9eaaa`）。
+gated build 的完整 6 轮 Tier0 正在运行：`/tmp/opencode/tier0_gated`
+（47 ops、282 items），watcher `finish_tier0_gated.sh` 会自动出
+`verification/tier0_gated.md` 并推送备份分支。
+结果未出前 **不要重装/覆盖当前 `triton`**（安装 = gated build，
+`libtriton.so` sha256 `f8832b87...9b3f`）。
 
 ### 真实复跑（正确 record，1 轮，undecided）
 

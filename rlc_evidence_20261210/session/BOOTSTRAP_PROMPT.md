@@ -37,7 +37,7 @@ mkdir -p /workspace && cd /workspace
 # 代码仓库
 git clone https://github.com/qiao-zhang/FlagTree.git
 cd FlagTree
-git checkout bd1fd75bb  # 最新：bmm + mm store-convert guards
+git checkout 478fde9ad  # 最新：bmm + mm guards（含 RLC-off 基线 gate 修复）
 cd /workspace
 
 # 备份分支（含证据包、文档、session 导出）
@@ -163,12 +163,14 @@ python3 verification/verify_review.py 2>/dev/null | tail -5
 
 ## 7. 当前状态（避免重复劳动）
 
-- 代码：`FlagTree` commit `bd1fd75bb`，文件
+- 代码：`FlagTree` commit `478fde9ad`，文件
   `third_party/ppu/spec_cpp/lib/Dialect/TritonGPU/Transforms/RemoveLayoutConversions.cpp`。
 - store-convert guards：
   - `677e07f6a` bmm guard（bmm 5/5 slower → 3 faster/1 same/1 slower）；
-  - `bd1fd75bb` mm guard（mm 慢行 6 轮 14 faster/0 slower，最高 +8.8%；
-    正向 sort/QR/any_dims/router/indexer 全部保留）。
+  - `bd1fd75bb` mm guard；
+  - `478fde9ad` 关键修复：bmm guard 之前未按开关生效，污染了 RLC-off
+    基线（moe_sum 49x 慢）。gated 后 mm/bmm 慢行均为 same（消除 P2 回退），
+    sort/QR/router 正向保留，indexer 真实收益 1.01x-1.06x。
 - 已修复（正确 record，单轮）：
   - `perf_sort`：约 -96.6% → **+4.06% / +11.81% / +11.83%**
   - `linalg_qr`：约 -50% → **+9.48% / +9.42% / +8.07%**
@@ -179,8 +181,9 @@ python3 verification/verify_review.py 2>/dev/null | tail -5
   - 小索引居多；重点看 `sparse_semi_structured_addmm`、
     `weight_int4pack_mm`、`slow_conv_transpose2d`、
     `perf_fused_recurrent_gated_delta_rule`。
-- 最终完整 6 轮 Tier0 在合并 build 上运行或已完成，结果看
-  `verification/tier0_final.md`（`tier0_final/rows.csv`）；RLC 仍默认关闭。
+- gated build 的完整 6 轮 Tier0：`verification/tier0_gated.md`
+  （运行中或已完成）；`tier0_final.md` 是 bug build 的作废结果，仅作证据。
+  RLC 仍默认关闭。
 - 已知剩余限制（判定为接受、不再修）：conv2d/topk/flash_mla 的小幅布局
   回退、bmm 剩 1 行 -7.6%，见 `verification/remaining_limitations.md`。
 
@@ -208,8 +211,9 @@ python3 ab_run.py --record runs/ppu/all_1104/base \
 
 ### P0.5：确认最终 guard build 的 6 轮 Tier0
 
-先看 `verification/tier0_final.md` 与 `verification/tier0_final/rows.csv`。
-若不存在（机器在运行中被回收），用 `bd1fd75bb` build 重跑完整 6 轮。
+先看 `verification/tier0_gated.md` 与 `verification/tier0_gated/rows.csv`。
+若不存在，用 `478fde9ad` build 重跑完整 6 轮（注意 `__FLAGTREE_RLC_ENHANCE__`
+gate 必须生效，moe_sum 10000x1x65536 A/B 应约 1.25ms）。
 判定：只剩 bmm/conv2d/topk/flash_mla/chunk_gdn2 的已知 slower 即视为通过，
 可给出停止结论；出现新的 slower 才需要继续定位。
 

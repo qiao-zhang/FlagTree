@@ -55,3 +55,20 @@ RLC off 时两者均为 false，pass 恢复原始行为。
   需在修复后复测；
 - P0/P1/P2 的 `9b1cb348f` 不含该 guard，P2 结论不受影响
   （moe_sum P2 A=B=1.248ms 可证）。
+
+## 修复验证（gated build `478fde9ad`）
+
+```text
+moe_sum [10000,1,65536] bf16 6 轮: A 1.2485ms  B 1.2489ms  same（p 无差异）
+mm 慢行 20 行:                   same 20
+bmm 5 shape × 2 dtype:           same 10
+sort 3 行:                       +4.03% / +11.79% / +11.84%
+QR 3 行:                         +8.32% / +9.42% / +9.45%
+any_dims:                        same
+router_gemm 10 行:               7 faster / 0 slower，最高 +42.7%
+indexer 21 行:                   11 faster / 9 same / 1 undec，最高 +6.0%
+```
+
+即：A 侧恢复；mm/bmm 的“收益”实际上只是把 P2 的回退拉回持平；
+indexer 的真实收益是 1.01x-1.06x（此前 21/21、+19.1% 也是 A 污染导致的虚高）。
+gated build 的完整 Tier0 已重新启动（`/tmp/opencode/tier0_gated`）。

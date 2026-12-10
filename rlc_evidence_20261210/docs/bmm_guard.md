@@ -1,6 +1,7 @@
-> **注意（2026-12-10）**：本文件中的 A/B 数字是在含 `baseline_gate_bug`
-> 的 build 上测的（bmm guard 未按开关生效，RLC-off 基线被污染）。
-> 结论需在 gated build 上复测，详见 `verification/baseline_gate_bug.md`。
+> **注意（2026-12-10）**：下列 “3 faster” 是在含 `baseline_gate_bug` 的
+> build 上测的（A 侧被拖慢），已作废。gated build（`478fde9ad`）复测：
+> 5 shape × 2 dtype **全部 same**；guard 的作用是把 P2 的 5/5 slower
+> 拉回持平，见文末。
 
 # bmm store-convert guard（已提交）
 
@@ -62,3 +63,13 @@ pass fixtures 8/8；`repro/test_evidence.py` 5/5。
 - 剩余 bmm 1 行 -7.6% 与 conv2d/topk/flash_mla/mm 仍需在 guard build 上
   重跑完整 6 轮 Tier0 后判断。
 - 完整 6 轮 Tier0（guard build）已启动，输出 `/tmp/opencode/tier0_guard_full`。
+
+## gated build 复测（`478fde9ad`，6 轮）
+
+```text
+4x98x{1024,6144,512,4608}x{4096,3584} + 4x256x512x3584
+float32/bfloat16, 10 行: faster 0, slower 0, same 10
+```
+
+`4x256x512x3584` 的 -7.6% 也消失（P2 的 -12.6% 回退被 guard 消除）。
+之前记录的 “+3.03%/+4.97%” 不再引用。
