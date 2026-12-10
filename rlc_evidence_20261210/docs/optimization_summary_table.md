@@ -16,6 +16,33 @@
 | RLC增强 | PPU | linalg_qr | 1.09x-1.10x |
 | RLC增强 | PPU | any_dims | 3.2x（0.31x→1.00x，回退修复） |
 
+## 扩展候选（全量 742-op 扫描，待正确 record 复核）
+
+来源：`runs/ppu/full_1201/ab/rows.csv`（742 op、25,319 行、6-10 轮，
+build `65e1fc156`）。**注意：该 run 全部走 `replay_fallback`，A/B 两侧各自
+现场 autotune，不是“同一 config 只切 RLC”**；数字只作候选，正式表需在
+当前 build 上用正确 record 重测后才能采用。
+
+| 优化类别 | 应用芯片 | 应用算子 | 性能提升（候选） |
+| --- | --- | --- | --- |
+| RLC增强 | PPU | addmv / addmv_benchmark | 1.57x-3.40x（10 faster / 2 slower） |
+| RLC增强 | PPU | batch_norm_with_update | 1.03x-8.53x（14/15 faster，0 slower） |
+| RLC增强 | PPU | native_batch_norm_legit_out | 1.05x-2.86x（7/15 faster，0 slower） |
+| RLC增强 | PPU | topk_sigmoid | 1.60x-2.48x（5/5 faster） |
+| RLC增强 | PPU | convert_indices_from_csr_to_coo | 1.01x-1.89x（19/24 faster） |
+| RLC增强 | PPU | masked_select | 1.12x-2.01x（11/21 faster） |
+| RLC增强 | PPU | im2col | 1.01x-2.13x（31/48 faster，2 slower） |
+| RLC增强 | PPU | replication_pad3d | 1.16x-2.03x（13/15 faster） |
+| RLC增强 | PPU | sparse_semi_structured_addmm | 1.04x-1.42x（12/12 faster） |
+| RLC增强 | PPU | upsample_trilinear3d_backward | 1.21x-1.56x（30/30 faster） |
+| RLC增强 | PPU | weight_int4pack_mm | 1.01x-1.28x（19/24 faster，4 slower） |
+| RLC增强 | PPU | topk_w8a16_fp8 | 1.04x-1.10x（8/14 faster） |
+| RLC增强 | PPU | post_layer_norm_residual | 1.06x-1.47x（13/18 faster，2 slower） |
+| RLC增强 | PPU | dropout / rand / flip | 1.02x-1.45x / 1.11x-1.23x / 1.01x-1.38x |
+
+复核方式（Tier0 结束后）：对每个候选取 RLC 慢行 shape，正确 record
+（同一 config）跑 6 轮 A/B；只把 `faster 且无 slower` 的写回上面的正式表。
+
 ## 数据来源（全部为 6 轮 median）
 
 | 算子 | 样本 | 结果 | 最低 / 中位 / 最高 | 证据文件 |
