@@ -16,54 +16,84 @@
 | RLC增强 | PPU | linalg_qr | 1.09x-1.10x |
 | RLC增强 | PPU | any_dims | 3.2x（0.31x→1.00x，回退修复） |
 
-## 扩展候选（全量 742-op 扫描，待正确 record 复核）
+## 扩展候选（全量扫描，待当前 build 复核）
 
-来源：`runs/ppu/full_1201/ab/rows.csv`（742 op、25,319 行、6-10 轮，build `65e1fc156`）。**该 run 全部走 `replay_fallback`**（record 根目录少了 `/base`），A/B 两侧各自现场 autotune，不是“同一 config 只切 RLC”；以下数字只作候选，正式表需在当前 build 上用正确 record 复测。
+两套全量 run 的 `record` 都指向 `runs/ppu/all_1104/base`，rows 中没有 `replay_fallback`：
 
-### 主流/关键算子候选
+- `runs/ppu/all_1104/ab`：748 op、25,423 行、6-16 轮（Nov build）；
+- `runs/ppu/all_1114/ab`：741 op、25,304 行、2-6 轮（Nov build）；
+- `runs/ppu/full_1201/ab`：742 op、25,319 行，**全部 replay_fallback**（record 少了 `/base`），只用来看趋势。
+
+A 组要求两个正确-record run 都为正、且至少一个 0 slower；B 组只在单次 run 出现。
+数值来自 Nov build，当前 build 的 6 轮复核通过后才写进正式表。
+
+#### A. 两次正确-record 全量 run 一致的候选（Nov build，推荐优先复核）
 
 | 优化类别 | 应用芯片 | 应用算子 | 性能提升（候选） |
 | --- | --- | --- | --- |
-| RLC增强 | PPU | `addmv@addmv` | 1.57x-3.40x（10 faster / 2 slower） |
-| RLC增强 | PPU | `weight_int4pack_mm@weight_int4pack_mm` | 1.01x-1.28x（19 faster / 4 slower） |
+| RLC增强 | PPU | `perf_topk_sigmoid@topk_sigmoid` | 1.60x-2.47x（5 faster / 0 slower） |
+| RLC增强 | PPU | `convert_indices_from_csr_to_coo@convert_indices_from_csr_to_coo` | 1.02x-1.90x（19 faster / 0 slower） |
+| RLC增强 | PPU | `embedding_renorm_@embedding_renorm_` | 1.24x-1.50x（18 faster / 0 slower） |
+| RLC增强 | PPU | `addmv@addmv` | 1.12x-3.38x（10 faster / 3 slower） |
+| RLC增强 | PPU | `kron@kron` | 1.32x-1.76x（6 faster / 0 slower） |
+| RLC增强 | PPU | `masked_select@masked_select` | 1.12x-2.01x（11 faster / 0 slower） |
+| RLC增强 | PPU | `sparse_broadcast_to@sparse_broadcast_to` | 1.17x-1.65x（9 faster / 0 slower） |
+| RLC增强 | PPU | `replication_pad3d@replication_pad3d` | 1.15x-2.02x（15 faster / 0 slower） |
+| RLC增强 | PPU | `masked_scatter_backward@masked_scatter_backward` | 1.06x-1.54x（9 faster / 0 slower） |
+| RLC增强 | PPU | `upsample_nearest_exact3d_backward@upsample_nearest_exact3d_backward` | 1.16x-1.68x（6 faster / 0 slower） |
+| RLC增强 | PPU | `upsample_trilinear3d_backward@upsample_trilinear3d_backward` | 1.21x-1.56x（30 faster / 0 slower） |
+| RLC增强 | PPU | `max_pool3d_with_indices@max_pool3d_with_indices` | 1.07x-1.49x（9 faster / 0 slower） |
+| RLC增强 | PPU | `perf_max_pool3d@max_pool3d` | 1.06x-1.49x（9 faster / 0 slower） |
+| RLC增强 | PPU | `max_pool2d_with_indices@max_pool2d` | 1.17x-1.43x（12 faster / 0 slower） |
+| RLC增强 | PPU | `alpha_dropout_@alpha_dropout_` | 1.06x-1.49x（15 faster / 0 slower） |
+| RLC增强 | PPU | `perf_fft@fft` | 1.13x-1.45x（10 faster / 0 slower） |
+| RLC增强 | PPU | `isin_scalar_tensor@isin` | 1.09x-1.26x（6 faster / 0 slower） |
+| RLC增强 | PPU | `col2im@col2im` | 1.01x-1.57x（10 faster / 0 slower） |
+| RLC增强 | PPU | `rrelu_with_noise@rrelu_with_noise` | 1.01x-1.23x（13 faster / 0 slower） |
+| RLC增强 | PPU | `beam_search_score@beam_search_score` | 1.12x-1.40x（15 faster / 0 slower） |
+| RLC增强 | PPU | `rand_like@rand_like` | 1.04x-1.23x（31 faster / 0 slower） |
+| RLC增强 | PPU | `perf_unique2@unique2` | 1.05x-1.27x（79 faster / 0 slower） |
+| RLC增强 | PPU | `bernoulli_inplace@bernoulli` | 1.09x-1.19x（29 faster / 0 slower） |
+| RLC增强 | PPU | `unique2@unique` | 1.07x-1.20x（7 faster / 0 slower） |
+| RLC增强 | PPU | `randint_like@randint_like` | 1.10x-1.19x（29 faster / 0 slower） |
+| RLC增强 | PPU | `standard_gamma@standard_gamma` | 1.07x-1.19x（15 faster / 0 slower） |
+| RLC增强 | PPU | `nnpack_spatial_convolution@nnpack_spatial_convolution` | 1.03x-1.28x（8 faster / 0 slower） |
+| RLC增强 | PPU | `log_normal_@log_normal_` | 1.05x-1.15x（15 faster / 0 slower） |
+| RLC增强 | PPU | `reflection_pad2d_backward@reflection_pad2d_backward` | 1.06x-1.19x（14 faster / 0 slower） |
 | RLC增强 | PPU | `topk_w8a16_fp8@topk_w8a16_fp8` | 1.04x-1.10x（8 faster / 0 slower） |
-| RLC增强 | PPU | `post_layer_norm_residual@post_layer_norm_residual` | 1.06x-1.47x（13 faster / 2 slower） |
+| RLC增强 | PPU | `embedding_bag_default@embedding_bag` | 1.01x-1.15x（29 faster / 0 slower） |
+| RLC增强 | PPU | `flip@flip` | 1.01x-1.38x（14 faster / 2 slower） |
+| RLC增强 | PPU | `rand@rand` | 1.04x-1.23x（30 faster / 1 slower） |
+| RLC增强 | PPU | `dropout@dropout` | 1.02x-1.41x（39 faster / 1 slower） |
+| RLC增强 | PPU | `uniform@uniform` | 1.07x-1.19x（12 faster / 1 slower） |
+| RLC增强 | PPU | `batch_norm_with_update@batch_norm_with_update` | 1.08x-8.59x（13 faster / 1 slower） |
+| RLC增强 | PPU | `native_batch_norm@batch_norm` | 1.01x-2.56x（14 faster / 1 slower） |
+
+#### B. 单次扫描候选（口径较弱）
+
+| 优化类别 | 应用芯片 | 应用算子 | 性能提升（候选） |
+| --- | --- | --- | --- |
+| RLC增强 | PPU | `post_layer_norm_residual@post_layer_norm_residual` | 1.01x-1.47x（13 faster / 1 slower） |
+| RLC增强 | PPU | `ple_conv_perf@ple_conv` | 1.01x-1.47x（12 faster / 1 slower） |
 | RLC增强 | PPU | `topk@topk` | 1.04x-1.19x（11 faster / 6 slower） |
 
-### 非关键算子候选（增益较大的前 28 个）
+### 复核命令（Tier0 结束后）
 
-| 优化类别 | 应用芯片 | 应用算子 | 性能提升（候选） |
-| --- | --- | --- | --- |
-| RLC增强 | PPU | `convert_indices_from_csr_to_coo@convert_indices_from_csr_to_coo` | 1.01x-1.89x（19 faster / 0 slower） |
-| RLC增强 | PPU | `masked_select@masked_select` | 1.12x-2.01x（11 faster / 0 slower） |
-| RLC增强 | PPU | `sparse_broadcast_to@sparse_broadcast_to` | 1.17x-1.57x（7 faster / 0 slower） |
-| RLC增强 | PPU | `replication_pad3d@replication_pad3d` | 1.15x-2.03x（13 faster / 0 slower） |
-| RLC增强 | PPU | `masked_scatter_backward@masked_scatter_backward` | 1.06x-1.51x（9 faster / 0 slower） |
-| RLC增强 | PPU | `upsample_nearest_exact3d_backward@upsample_nearest_exact3d_backward` | 1.16x-1.70x（6 faster / 0 slower） |
-| RLC增强 | PPU | `upsample_trilinear3d_backward@upsample_trilinear3d_backward` | 1.21x-1.56x（30 faster / 0 slower） |
-| RLC增强 | PPU | `flip@flip` | 1.01x-1.38x（14 faster / 0 slower） |
-| RLC增强 | PPU | `max_pool2d_with_indices@max_pool2d` | 1.01x-1.38x（11 faster / 0 slower） |
-| RLC增强 | PPU | `alpha_dropout_@alpha_dropout_` | 1.06x-1.49x（15 faster / 0 slower） |
-| RLC增强 | PPU | `sparse_semi_structured_addmm@sparse_semi_structured_addmm` | 1.04x-1.42x（12 faster / 0 slower） |
-| RLC增强 | PPU | `rrelu_with_noise_inplace@rrelu_with_noise` | 1.02x-1.26x（13 faster / 0 slower） |
-| RLC增强 | PPU | `rand@rand` | 1.10x-1.23x（28 faster / 0 slower） |
-| RLC增强 | PPU | `dropout@dropout` | 1.02x-1.45x（39 faster / 0 slower） |
-| RLC增强 | PPU | `max_pool2d_backward@max_pool2d` | 1.10x-1.37x（9 faster / 0 slower） |
-| RLC增强 | PPU | `batch_norm_with_update@batch_norm_with_update` | 1.03x-8.53x（14 faster / 0 slower） |
-| RLC增强 | PPU | `native_batch_norm_legit_no_stats_out@native_batch_norm_legit` | 1.03x-2.82x（6 faster / 0 slower） |
-| RLC增强 | PPU | `_batch_norm_impl_index@batch_norm_impl_index` | 1.04x-2.61x（9 faster / 0 slower） |
-| RLC增强 | PPU | `native_batch_norm@batch_norm` | 1.05x-2.61x（9 faster / 0 slower） |
-| RLC增强 | PPU | `ple_conv_perf@ple_conv` | 1.01x-1.47x（12 faster / 0 slower） |
-| RLC增强 | PPU | `bernoulli_inplace@bernoulli` | 1.11x-1.19x（28 faster / 0 slower） |
-| RLC增强 | PPU | `randint_like@randint_like` | 1.11x-1.19x（28 faster / 0 slower） |
-| RLC增强 | PPU | `standard_gamma@standard_gamma` | 1.07x-1.19x（15 faster / 0 slower） |
-| RLC增强 | PPU | `uniform@uniform` | 1.13x-1.19x（12 faster / 1 slower） |
-| RLC增强 | PPU | `nnpack_spatial_convolution@nnpack_spatial_convolution` | 1.06x-1.34x（7 faster / 0 slower） |
-| RLC增强 | PPU | `perf_fft@fft` | 1.07x-1.25x（10 faster / 0 slower） |
-| RLC增强 | PPU | `log_normal_@log_normal_` | 1.05x-1.15x（15 faster / 0 slower） |
-| RLC增强 | PPU | `reflection_pad2d_backward@reflection_pad2d_backward` | 1.06x-1.19x（12 faster / 1 slower） |
+```bash
+cd /workspace/zl_bench
+python3 ab_run.py --record runs/ppu/all_1104/base \
+  --ops-file /tmp/opencode/candidate_ops.txt \
+  --dtypes "bfloat16 float16 float32" --rounds 6 \
+  --a-env FLAGTREE_BACKEND=ppu --a-env FLAGTREE_RLC_ENHANCE=0 \
+  --b-env FLAGTREE_BACKEND=ppu --b-env FLAGTREE_RLC_ENHANCE=1 \
+  --a-name RLC-off --b-name RLC-on --busy-gpu ignore --op-timeout 1800 \
+  --out /tmp/opencode/candidate_verify
+python3 ab_compare.py /tmp/opencode/candidate_verify \
+  --csv /tmp/opencode/candidate_verify/rows.csv
+```
 
-注：`addmv`、`weight_int4pack_mm`、`topk_w8a16_fp8` 不在 47 个 key-op 清单内，但属于 BLAS/量化 mm 主流算子，单列；`topk` 在扫描中有 6 行 slower，与正确 record 的结论不一致，只作候选。
+判定：`faster` 且 0 `slower` 的候选才转正；`addmv`/`kron`/`batch_norm`
+等带 slower 的，需看 slower 行是否集中在与收益同一 shape。
 
 ## 数据来源（全部为 6 轮 median）
 
