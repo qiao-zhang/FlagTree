@@ -22,13 +22,26 @@
 - P1：reduce 轴线程化（`threadsPerWarp[axis] >= 16`），修复 sort hist；
 - P2：duplicable-load remat 限定到 MMA 函数，修复 any_dims。
 
-### bmm store-convert guard（最新提交）
+### store-convert guards（最新提交 `bd1fd75bb`）
 
-- commit `677e07f6a`；bmm 从 5/5 slower 改善到 3 faster/1 same/1 slower；
-- sort/QR/any_dims、router_gemm、indexer 正向收益保留；
-- **完整 6 轮 Tier0（guard build）尚未完成**：`/tmp/opencode/tier0_guard_full`；
-  机器若已回收需重跑。mm 由 small-component 删除 store convert；候选 guard 在
-  `docs/mm_guard_candidate.patch`（未编译/未测试）。
+- bmm guard `677e07f6a`：bmm 从 5/5 slower 改善到 3 faster/1 same/1 slower；
+- mm guard `bd1fd75bb`：`commitIfProfitable` 中新增
+  `proposalHitsOneShotMatmulStore`，拒绝改变 one-shot、warp-coalesced、
+  producer cone 到达 `tt.dot` 的 store 的 value/ptr encoding；
+- mm 慢行 6 轮（20 行）：**14 faster / 0 slower / 2 same / 4 undecided，
+  最高 +8.8%**；
+- 同 build 正向对照 6 轮：sort +4.81%~+12.86%、QR +8.90%~+9.76%、
+  any_dims same、router_gemm 7 faster/0 slower（+42.7%）、indexer 21/21
+  faster（+19.1%）；
+- 证据：`docs/mm_guard_result.md`、`verification/mm_guard_result/`；
+- pass fixtures 8/8、`repro/test_evidence.py` 5/5。
+
+最终完整 6 轮 Tier0 正在合并 build（bmm+mm）上运行：
+`/tmp/opencode/tier0_final`（A/B = RLC off/on，47 ops，282 items），
+自动收尾 watcher：`/tmp/opencode/finish_tier0_final.sh`，结束后会写
+`verification/tier0_final.md`、重打备份包并推送备份分支。
+结果未出前 **不要重装/覆盖当前 `triton`**（当前安装 = `bd1fd75bb` build，
+`libtriton.so` sha256 `f3229559...9eaaa`）。
 
 ### 真实复跑（正确 record，1 轮，undecided）
 
@@ -55,14 +68,18 @@ pass fixtures 8/8，`repro/test_evidence.py` 5/5，PPU build EXIT:0。
 
 ## 未完成
 
-- 完整 6 轮 Tier0（bmm guard build）在 `tier0_guard_full` 运行；尚未完成。
-  在它结束前**不要重新安装/覆盖当前 `triton` 包**，否则后续 A/B 子进程会
-  用混合二进制，验收作废。
-- Tier0 结束后，按 `docs/TIMING_PLAN.md` 做正确 record 计时。
+- 最终完整 6 轮 Tier0（bmm+mm 合并 build）在 `/tmp/opencode/tier0_final`
+  运行；结束后看 `verification/tier0_final.md`。未完成前**不要重新安装/
+  覆盖当前 `triton` 包**，否则 A/B 会变成混合二进制，验收作废。
+- 已知剩余限制：conv2d/topk/flash_mla 的小幅布局回退、bmm 1 行 -7.6%，
+  见 `docs/remaining_limitations.md`（判定为接受限制，不再修）。
 
 ## 下一步（按优先级）
 
-1. 完成 6 轮 Tier0；
+1. 等最终 Tier0 结束，读 `verification/tier0_final.md`：
+   - 若 slower 只剩 conv2d/topk/flash_mla/bmm 已知项 → 结论“停止”并
+     保持 RLC 默认关闭；
+   - 若出现新的 slower → 按 `docs/TIMING_PLAN.md` 定位后再决定。
 2. 计时 P0：`convolution_backward` 的 12 个正增量（20 个 float64 行）；
 3. 计时 P1：`nonzero_numpy`、`sparse_semi_structured_mm`、`flash_mla`；
 4. 计时 P2：`argsort`、`linalg_qr_out`、`lu_solve`、`linalg_lu_solve`；

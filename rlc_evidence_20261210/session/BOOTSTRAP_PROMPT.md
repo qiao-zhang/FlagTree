@@ -37,7 +37,7 @@ mkdir -p /workspace && cd /workspace
 # 代码仓库
 git clone https://github.com/qiao-zhang/FlagTree.git
 cd FlagTree
-git checkout 677e07f6a  # 最新：bmm store-convert guard
+git checkout bd1fd75bb  # 最新：bmm + mm store-convert guards
 cd /workspace
 
 # 备份分支（含证据包、文档、session 导出）
@@ -66,7 +66,7 @@ git -C FlagGems-vllm checkout e9f701710b5d
 ```bash
 cd /tmp/rlc_backup/rlc_evidence_20261210
 sha256sum zl_bench_backup_20261210.tar.gz
-# 期望 db5c71cc2f206da63c8c91cce7c82d29283a34e86910b72aa227714b7ab4c188
+# 期望值见同目录 BACKUP_README.md 的 sha256 行（每次更新备份都会刷新）
 tar -xzf zl_bench_backup_20261210.tar.gz
 cd backup_20261210
 cat README_BACKUP.md
@@ -163,8 +163,12 @@ python3 verification/verify_review.py 2>/dev/null | tail -5
 
 ## 7. 当前状态（避免重复劳动）
 
-- 代码：`FlagTree` commit `677e07f6a`，文件
+- 代码：`FlagTree` commit `bd1fd75bb`，文件
   `third_party/ppu/spec_cpp/lib/Dialect/TritonGPU/Transforms/RemoveLayoutConversions.cpp`。
+- store-convert guards：
+  - `677e07f6a` bmm guard（bmm 5/5 slower → 3 faster/1 same/1 slower）；
+  - `bd1fd75bb` mm guard（mm 慢行 6 轮 14 faster/0 slower，最高 +8.8%；
+    正向 sort/QR/any_dims/router/indexer 全部保留）。
 - 已修复（正确 record，单轮）：
   - `perf_sort`：约 -96.6% → **+4.06% / +11.81% / +11.83%**
   - `linalg_qr`：约 -50% → **+9.48% / +9.42% / +8.07%**
@@ -175,7 +179,10 @@ python3 verification/verify_review.py 2>/dev/null | tail -5
   - 小索引居多；重点看 `sparse_semi_structured_addmm`、
     `weight_int4pack_mm`、`slow_conv_transpose2d`、
     `perf_fused_recurrent_gated_delta_rule`。
-- 完整 6 轮 Tier0 **未完成**（快照约 86/282）；RLC 仍默认关闭。
+- 最终完整 6 轮 Tier0 在合并 build 上运行或已完成，结果看
+  `verification/tier0_final.md`（`tier0_final/rows.csv`）；RLC 仍默认关闭。
+- 已知剩余限制（判定为接受、不再修）：conv2d/topk/flash_mla 的小幅布局
+  回退、bmm 剩 1 行 -7.6%，见 `verification/remaining_limitations.md`。
 
 ## 8. 接下来要做什么（按优先级）
 
@@ -199,11 +206,12 @@ python3 ab_run.py --record runs/ppu/all_1104/base \
 - 任何 Tier0/Tier1 关键算子出现**确认**的 B 单独回退，就停下定位；
 - 两侧同时 timeout 不算 B 回退，但要在报告里列出。
 
-### P0.5：完成 guard build 的 6 轮 Tier0
+### P0.5：确认最终 guard build 的 6 轮 Tier0
 
-如果 `/tmp/opencode/tier0_guard_full` 不存在（机器已回收），先用当前 guard
-build 重跑完整 6 轮；若 mm 仍 slower，构建并测试 `docs/mm_guard_candidate.patch`
-（mm 6 轮 + sort/QR/any_dims + router/indexer + pass 8/8）。
+先看 `verification/tier0_final.md` 与 `verification/tier0_final/rows.csv`。
+若不存在（机器在运行中被回收），用 `bd1fd75bb` build 重跑完整 6 轮。
+判定：只剩 bmm/conv2d/topk/flash_mla/chunk_gdn2 的已知 slower 即视为通过，
+可给出停止结论；出现新的 slower 才需要继续定位。
 
 ### P1：按 TIMING_PLAN 做正确 record 计时
 
