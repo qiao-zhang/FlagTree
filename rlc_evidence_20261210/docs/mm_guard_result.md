@@ -1,3 +1,7 @@
+> **注意（2026-12-10）**：本文件中的 A/B 数字是在含 `baseline_gate_bug`
+> 的 build 上测的（bmm guard 未按开关生效，RLC-off 基线被污染）。
+> 结论需在 gated build 上复测，详见 `verification/baseline_gate_bug.md`。
+
 # mm small-component store guard（已提交）
 
 commit：`bd1fd75bb fix(ppu): keep one-shot matmul store converts in small-component solving`
