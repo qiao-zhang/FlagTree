@@ -103,6 +103,21 @@ convert 已经减少/布局简化，测 1~3 轮确认没有副作用即可。
 - `sparse_mm` 的 +1 是 float32 版把 2D 布局变成 3D `[1,1,8]`，可能是有意
   的 rank 适配，也可能是回退，**必须实测**。
 
+### P1b：flash_mla
+
+- 单变体（穷尽），5 个 bf16 行（1024/2048/4096/8192/16384）；
+- convert 从 7 到 9，**净 +2 都是 `64x1xi32` 小索引**（各 256 B）；
+- 大的 `64x512xbf16` convert 在 base/new 都存在，数量不变；
+- 主布局有变化，按性质偏中性/小代价，但它是 top severe op，仍需计时。
+
+```bash
+python3 ab_run.py --record runs/ppu/all_1104/base/main/flash_mla \
+  --ops main:flash_mla@flash_mla --dtypes bfloat16 --rounds 3 \
+  --a-env FLAGTREE_BACKEND=ppu --a-env FLAGTREE_RLC_ENHANCE=0 \
+  --b-env FLAGTREE_BACKEND=ppu --b-env FLAGTREE_RLC_ENHANCE=1 \
+  --busy-gpu ignore --op-timeout 1200 --out /tmp/flash_mla_timing
+```
+
 ## 判定与记录
 
 每个 op 记录：
