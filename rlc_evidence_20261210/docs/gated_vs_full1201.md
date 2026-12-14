@@ -155,7 +155,11 @@
 - `perf_sort` / `linalg_qr` / `any_dims`：full_1201 里是 -96.6% / -50% / -75.5% 的回退，gated 后分别变为 +4.0~+11.8% / +8.3~+9.5% / same（回退消除）。
 - `perf_router_gemm`：两次一致，7 faster / 0 slower，最高 +42.7%。
 - `indexer_k_quant_and_cache`：full_1201 全部 same；gated 后 11 faster / 9 same / 1 undec，最高 +6.0%。
-- `mm` 20 行与 `bmm` 10 行：两次都是 same；gated 的作用是消除 P2 Tier0 里的 slower，不是加速（P2：mm 27 行、bmm 5/5）。
+- `mm` 20 行与 `bmm` 10 行：full_1201 与 gated 都是 same。这两个回退不在
+  full_1201（build `65e1fc156`）上出现，而是在 P2 build（`9b1cb348f`）的
+  47-op Tier0 上出现（mm 27 行、bmm 5/5 slower）；gated 的作用是把它拉回 same，
+  不是加速。build 顺序：
+  `65e1fc156` → `9b1cb348f`(P2) → `677e07f6a`(bmm) → `bd1fd75bb`(mm) → `478fde9ad`(gate)。
 - `moe_sum [10000,1,65536]`：full_1201 为 same；bug build 曾 A 61.74ms/B 1.25ms（+4840%），gate 修复后回到 A 1.2485ms / B 1.2489ms（same）。
 
 原始数据：`/tmp/opencode/gated_*/rows.csv`、`runs/ppu/full_1201/ab/rows.csv`。
